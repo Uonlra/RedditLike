@@ -20,6 +20,9 @@ interface CreateCommunityModalProps {
   onClose: () => void;
 }
 
+const footerButtonShapeClassName =
+  "box-border inline-flex h-8 min-w-20 items-center justify-center rounded-full border border-solid bg-clip-border px-4 text-sm leading-none font-bold shadow-none active:translate-y-0";
+
 const CreateCommunityModal = ({
   isOpen,
   onClose,
@@ -87,19 +90,29 @@ const CreateCommunityModal = ({
 
   return (
     <Dialog open={isOpen} onOpenChange={handleOpenChange}>
-      <DialogContent className="sm:max-w-[480px]" showCloseButton={!isLoading}>
-        <DialogHeader>
-          <DialogTitle>创建社区</DialogTitle>
-          <DialogDescription>
+      <DialogContent
+        className="gap-0 overflow-hidden rounded-xs border border-gray-200 bg-white p-0 text-gray-900 ring-0 sm:max-w-[480px] [&>button]:bg-white [&>button]:text-gray-500 [&>button]:hover:bg-gray-100 [&>button]:hover:text-gray-700"
+        showCloseButton={!isLoading}
+      >
+        <DialogHeader className="border-b border-gray-200 px-4 py-4 text-left">
+          <DialogTitle className="text-base font-medium text-gray-900">
+            创建社区
+          </DialogTitle>
+          <DialogDescription className="text-sm text-gray-500">
             社区名称创建后无法修改，包括大小写。
           </DialogDescription>
         </DialogHeader>
 
-        <form className="space-y-6" onSubmit={handleSubmit}>
+        <form className="space-y-6 px-4 py-6" onSubmit={handleSubmit}>
           <div className="space-y-2">
-            <Label htmlFor="community-name">名称</Label>
+            <Label
+              htmlFor="community-name"
+              className="font-medium text-gray-900"
+            >
+              名称
+            </Label>
             <div className="relative">
-              <span className="pointer-events-none absolute top-1/2 left-3 -translate-y-1/2 text-sm text-muted-foreground">
+              <span className="pointer-events-none absolute top-1/2 left-3 -translate-y-1/2 text-sm text-gray-500">
                 r/
               </span>
               <Input
@@ -109,19 +122,22 @@ const CreateCommunityModal = ({
                 placeholder="社区名称"
                 maxLength={21}
                 disabled={isLoading}
-                className="pl-7"
+                className="border-gray-200 bg-white pl-7 text-gray-900 shadow-none placeholder:text-gray-500 focus-visible:border-blue-600 focus-visible:ring-blue-600/20 disabled:bg-gray-100 dark:bg-white"
                 aria-invalid={Boolean(error && !name.trim())}
               />
             </div>
-            <p className="text-xs text-muted-foreground">
+            <p className="text-xs text-gray-500">
               3–21 个字符，仅字母、数字和下划线。
             </p>
           </div>
 
           <div className="space-y-2">
-            <Label htmlFor="community-description">
+            <Label
+              htmlFor="community-description"
+              className="font-medium text-gray-900"
+            >
               描述{" "}
-              <span className="font-normal text-muted-foreground">（可选）</span>
+              <span className="font-normal text-gray-500">（可选）</span>
             </Label>
             <Textarea
               id="community-description"
@@ -130,28 +146,33 @@ const CreateCommunityModal = ({
               placeholder="社区描述（可选）"
               maxLength={100}
               disabled={isLoading}
-              className="min-h-[120px] resize-y"
+              className="min-h-[120px] resize-y border-gray-200 bg-white text-gray-900 shadow-none placeholder:text-gray-500 focus-visible:border-blue-600 focus-visible:ring-blue-600/20 disabled:bg-gray-100 dark:bg-white"
             />
           </div>
 
           {error && (
-            <p className="text-sm text-destructive" role="alert">
+            <p className="text-sm text-red-600" role="alert">
               {error}
             </p>
           )}
 
-          <DialogFooter>
+          <DialogFooter className="flex-row items-center justify-end gap-2">
             <DialogClose asChild>
               <Button
                 type="button"
-                variant="outline"
                 size="sm"
+                className={`${footerButtonShapeClassName} border-gray-300 bg-white text-gray-900 hover:bg-gray-100 hover:text-gray-900`}
                 disabled={isLoading}
               >
                 取消
               </Button>
             </DialogClose>
-            <Button type="submit" size="sm" disabled={isLoading}>
+            <Button
+              type="submit"
+              size="sm"
+              className={`${footerButtonShapeClassName} border-blue-600 bg-blue-600 text-white hover:border-blue-700 hover:bg-blue-700 hover:text-white`}
+              disabled={isLoading}
+            >
               {isLoading ? "创建中..." : "创建社区"}
             </Button>
           </DialogFooter>

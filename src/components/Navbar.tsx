@@ -1,18 +1,15 @@
 import { SignInButton, UserButton, useUser } from "@clerk/react";
 import { Authenticated, Unauthenticated } from "convex/react";
-import { useState } from "react";
-import { FaPlus, FaReddit, FaUser } from "react-icons/fa";
+import { FaReddit, FaUser } from "react-icons/fa";
 import { Link, useNavigate } from "react-router-dom";
-import CreateDropdown from "./CreateDowndown";
+import CreateDropdown from "./CreateDropdown";
 import SearchBar from "./SearchBar";
 import { Button } from "./ui/button";
-
 
 const iconButtonClassName =
   "size-8 rounded-sm text-gray-900 hover:bg-black/10 hover:text-gray-900 [&_svg]:size-5";
 
 const Navbar = () => {
-  const [showDropdown, setShowDropdown] = useState(false);
   const { user } = useUser();
   const navigate = useNavigate();
 
@@ -26,7 +23,6 @@ const Navbar = () => {
         >
           <div className="flex min-w-fit cursor-pointer items-center gap-2 rounded-xs px-2 py-0.5 hover:bg-black/10">
             <FaReddit className="size-8 text-[#FF4500]" />
-            {/* 移动端隐藏站点名，md 以上显示 */}
             <span className="hidden whitespace-nowrap text-[1.375rem] font-medium text-gray-900 md:inline">
               reddit
             </span>
@@ -49,23 +45,7 @@ const Navbar = () => {
           </Unauthenticated>
 
           <Authenticated>
-            {/* relative：CreateDropdown 的 absolute 菜单锚点 */}
-            <div className="relative">
-              <Button
-                type="button"
-                variant="ghost"
-                size="icon"
-                className={iconButtonClassName}
-                onClick={() => setShowDropdown((isOpen) => !isOpen)}
-                aria-label="创建"
-              >
-                <FaPlus />
-              </Button>
-              <CreateDropdown
-                isOpen={showDropdown}
-                onClose={() => setShowDropdown(false)}
-              />
-            </div>
+            <CreateDropdown />
 
             <Button
               type="button"
