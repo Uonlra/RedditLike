@@ -3,7 +3,6 @@ import { FaPlus } from "react-icons/fa";
 import { Link, useLocation } from "react-router-dom";
 import CreateCommunityModal from "./CreateCommunityModal";
 
-
 interface CreateDropdownProps {
   isOpen: boolean;
   onClose: () => void;
@@ -20,69 +19,67 @@ const CreateDropdown = ({ isOpen, onClose }: CreateDropdownProps) => {
     ? decodeURIComponent(subredditMatch[1])
     : null;
 
-  if (!isOpen) return null;
-
   const handleCreateCommunity = () => {
     setIsCommunityModalOpen(true);
+    onClose();
   };
 
   return (
     <>
-      {/* 全屏透明遮罩：点外部关闭 */}
-      <div className="fixed inset-0 z-[101]" onClick={onClose} />
+      {isOpen && (
+        <>
+          <div className="fixed inset-0 z-[101]" onClick={onClose} />
 
-      {/* 菜单面板：相对 Navbar 的 dropdown-container 定位 */}
-      <div className="absolute top-[calc(100%+4px)] right-0 z-[102] w-[330px] rounded-sm border border-gray-200 bg-white shadow-md">
-        <div className="border-b border-gray-200 px-[18px] pt-3.5 pb-3 text-[10px] font-bold tracking-normal text-gray-500 uppercase">
-          创建
-        </div>
-        <div className="px-2 pt-2.5 pb-3">
-          {currentSubreddit && (
-            <Link
-              className={optionClassName}
-              to={`/r/${encodeURIComponent(currentSubreddit)}/submit`}
-              onClick={onClose}
-            >
-              <div className="flex size-6 shrink-0 items-center justify-center text-gray-500 [&_svg]:size-[15px]">
-                <FaPlus />
-              </div>
-              <div className="flex min-w-0 flex-col">
-                <span className="text-sm leading-[18px] font-bold text-gray-900">
-                  发帖
-                </span>
-                <span className="text-xs leading-4 text-gray-500">
-                  发布到 r/{currentSubreddit}
-                </span>
-              </div>
-            </Link>
-          )}
+          <div className="absolute top-[calc(100%+4px)] right-0 z-[102] w-[330px] rounded-sm border border-gray-200 bg-white shadow-md">
+            <div className="border-b border-gray-200 px-[18px] pt-3.5 pb-3 text-[10px] font-bold tracking-normal text-gray-500 uppercase">
+              创建
+            </div>
+            <div className="px-2 pt-2.5 pb-3">
+              {currentSubreddit && (
+                <Link
+                  className={optionClassName}
+                  to={`/r/${encodeURIComponent(currentSubreddit)}/submit`}
+                  onClick={onClose}
+                >
+                  <div className="flex size-6 shrink-0 items-center justify-center text-gray-500 [&_svg]:size-[15px]">
+                    <FaPlus />
+                  </div>
+                  <div className="flex min-w-0 flex-col">
+                    <span className="text-sm leading-[18px] font-bold text-gray-900">
+                      发帖
+                    </span>
+                    <span className="text-xs leading-4 text-gray-500">
+                      发布到 r/{currentSubreddit}
+                    </span>
+                  </div>
+                </Link>
+              )}
 
-          <button
-            type="button"
-            className={optionClassName}
-            onClick={handleCreateCommunity}
-          >
-            <div className="flex size-6 shrink-0 items-center justify-center text-gray-500 [&_svg]:size-[15px]">
-              <FaPlus />
+              <button
+                type="button"
+                className={optionClassName}
+                onClick={handleCreateCommunity}
+              >
+                <div className="flex size-6 shrink-0 items-center justify-center text-gray-500 [&_svg]:size-[15px]">
+                  <FaPlus />
+                </div>
+                <div className="flex min-w-0 flex-col">
+                  <span className="text-sm leading-[18px] font-bold text-gray-900">
+                    社区
+                  </span>
+                  <span className="text-xs leading-4 text-gray-500">
+                    创建新社区
+                  </span>
+                </div>
+              </button>
             </div>
-            <div className="flex min-w-0 flex-col">
-              <span className="text-sm leading-[18px] font-bold text-gray-900">
-                社区
-              </span>
-              <span className="text-xs leading-4 text-gray-500">
-                创建新社区
-              </span>
-            </div>
-          </button>
-        </div>
-      </div>
+          </div>
+        </>
+      )}
 
       <CreateCommunityModal
         isOpen={isCommunityModalOpen}
-        onClose={() => {
-          setIsCommunityModalOpen(false);
-          onClose();
-        }}
+        onClose={() => setIsCommunityModalOpen(false)}
       />
     </>
   );

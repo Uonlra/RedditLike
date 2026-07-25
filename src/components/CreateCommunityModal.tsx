@@ -2,6 +2,18 @@ import { useState } from "react";
 import { useMutation } from "convex/react";
 import { api } from "../../convex/_generated/api";
 import { Button } from "./ui/button";
+import {
+  Dialog,
+  DialogClose,
+  DialogContent,
+  DialogDescription,
+  DialogFooter,
+  DialogHeader,
+  DialogTitle,
+} from "./ui/dialog";
+import { Input } from "./ui/input";
+import { Label } from "./ui/label";
+import { Textarea } from "./ui/textarea";
 
 interface CreateCommunityModalProps {
   isOpen: boolean;
@@ -18,7 +30,20 @@ const CreateCommunityModal = ({
   const [isLoading, setIsLoading] = useState(false);
   const createSubreddit = useMutation(api.subreddit.create);
 
-  if (!isOpen) return null;
+  const resetForm = () => {
+    setName("");
+    setDescription("");
+    setError("");
+    setIsLoading(false);
+  };
+
+  const handleOpenChange = (open: boolean) => {
+    if (!open) {
+      if (isLoading) return;
+      resetForm();
+      onClose();
+    }
+  };
 
   const handleSubmit = async (event: React.FormEvent<HTMLFormElement>) => {
     event.preventDefault();
@@ -48,6 +73,7 @@ const CreateCommunityModal = ({
         name: communityName,
         description: communityDescription || undefined,
       });
+      resetForm();
       onClose();
     } catch (err) {
       setError(
@@ -55,107 +81,83 @@ const CreateCommunityModal = ({
           ? err.message
           : "创建社区时出错，请稍后重试。",
       );
-    } finally {
       setIsLoading(false);
     }
   };
 
   return (
-    <>
-      {/* 半透明遮罩 */}
-      <div
-        className="fixed inset-0 z-[1000] bg-black/50"
-        onClick={onClose}
-      />
+    <Dialog open={isOpen} onOpenChange={handleOpenChange}>
+      <DialogContent className="sm:max-w-[480px]" showCloseButton={!isLoading}>
+        <DialogHeader>
+          <DialogTitle>创建社区</DialogTitle>
+          <DialogDescription>
+            社区名称创建后无法修改，包括大小写。
+          </DialogDescription>
+        </DialogHeader>
 
-      {/* 居中面板 */}
-      <div className="fixed top-1/2 left-1/2 z-[1001] w-full max-w-[480px] -translate-x-1/2 -translate-y-1/2 rounded-xs bg-white">
-        <div className="flex items-center justify-between border-b border-gray-200 p-4">
-          <h2 className="m-0 text-base font-medium text-gray-900">创建社区</h2>
-          <Button
-            type="button"
-            variant="ghost"
-            size="icon"
-            className="size-6 text-2xl leading-none text-gray-500 hover:bg-gray-100 hover:text-gray-900"
-            onClick={onClose}
-            aria-label="关闭创建社区弹窗"
-          >
-            &times;
-          </Button>
-        </div>
-
-        <form className="px-4 py-6" onSubmit={handleSubmit}>
-          <div className="relative mb-6">
-            <label
-              htmlFor="name"
-              className="mb-2 block font-medium text-gray-900"
-            >
-              名称
-            </label>
-            {/* 前缀 r/：absolute 叠在 input 左侧 */}
-            <span className="pointer-events-none absolute top-[38px] left-3 text-sm text-gray-500">
-              r/
-            </span>
-            <input
-              type="text"
-              id="name"
-              value={name}
-              onChange={(event) => setName(event.target.value)}
-              placeholder="社区名称"
-              maxLength={21}
-              disabled={isLoading}
-              className="input w-full pl-7 disabled:cursor-not-allowed disabled:bg-gray-100"
-            />
-            <p className="mt-1 text-xs text-gray-500">
-              社区名称创建后无法修改，包括大小写。
+        <form className="space-y-6" onSubmit={handleSubmit}>
+          <div className="space-y-2">
+            <Label htmlFor="community-name">名称</Label>
+            <div className="relative">
+              <span className="pointer-events-none absolute top-1/2 left-3 -translate-y-1/2 text-sm text-muted-foreground">
+                r/
+              </span>
+              <Input
+                id="community-name"
+                value={name}
+                onChange={(event) => setName(event.target.value)}
+                placeholder="社区名称"
+                maxLength={21}
+                disabled={isLoading}
+                className="pl-7"
+                aria-invalid={Boolean(error && !name.trim())}
+              />
+            </div>
+            <p className="text-xs text-muted-foreground">
+              3–21 个字符，仅字母、数字和下划线。
             </p>
           </div>
 
-          <div className="mb-6">
-            <label
-              htmlFor="description"
-              className="mb-2 block font-medium text-gray-900"
-            >
-              描述 <span className="font-normal text-gray-500">（可选）</span>
-            </label>
-            <textarea
-              id="description"
+          <div className="space-y-2">
+            <Label htmlFor="community-description">
+              描述{" "}
+              <span className="font-normal text-muted-foreground">（可选）</span>
+            </Label>
+            <Textarea
+              id="community-description"
               value={description}
               onChange={(event) => setDescription(event.target.value)}
               placeholder="社区描述（可选）"
               maxLength={100}
               disabled={isLoading}
-              className="input min-h-[120px] w-full resize-y disabled:cursor-not-allowed disabled:bg-gray-100"
+              className="min-h-[120px] resize-y"
             />
           </div>
 
           {error && (
-            <div className="mb-4 text-sm text-red-600">{error}</div>
+            <p className="text-sm text-destructive" role="alert">
+              {error}
+            </p>
           )}
 
-          <div className="mt-6 flex justify-end gap-2">
-            <Button
-              type="button"
-              variant="outline"
-              size="sm"
-              className="rounded-full border-blue-600 text-blue-600 hover:bg-blue-600/5 hover:text-blue-600"
-              onClick={onClose}
-              disabled={isLoading}
-            >
-              取消
-            </Button>
-            <Button
-              type="submit"
-              size="sm"
-              className="rounded-full"
-              disabled={isLoading}
-            >
+          <DialogFooter>
+            <DialogClose asChild>
+              <Button
+                type="button"
+                variant="outline"
+                size="sm"
+                disabled={isLoading}
+              >
+                取消
+              </Button>
+            </DialogClose>
+            <Button type="submit" size="sm" disabled={isLoading}>
               {isLoading ? "创建中..." : "创建社区"}
             </Button>
-          </div>
+          </DialogFooter>
         </form>
-      </div>
-    </>
+      </DialogContent>
+    </Dialog>
   );
 };
 
