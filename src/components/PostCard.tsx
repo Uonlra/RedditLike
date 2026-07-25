@@ -11,7 +11,6 @@ import Comment from "./Comments";
 import UserAvatar from "./UserAvatar";
 import { Button } from "./ui/button";
 
-
 type EnrichedPost = Doc<"posts"> & {
   author: { username: string } | null;
   subreddit: { _id: Id<"subreddits">; name: string } | null;
@@ -78,7 +77,10 @@ const formatTimestamp = (creationTime: number) => {
 };
 
 const voteButtonBase =
-  "grid size-7 place-items-center rounded-sm border-0 bg-transparent p-0 text-gray-500 cursor-pointer hover:bg-gray-200 disabled:cursor-not-allowed disabled:opacity-65 [&_svg]:size-6";
+  "!m-0 !flex !size-6 !min-h-0 !items-center !justify-center !rounded-none !border-0 !bg-transparent !p-0 text-text-faint cursor-pointer leading-none hover:!bg-transparent hover:text-text disabled:cursor-not-allowed disabled:opacity-50 [&_svg]:!size-5 [&_svg]:shrink-0";
+
+const voteStatBase =
+  "flex h-4 w-full items-center justify-center text-center tabular-nums leading-none";
 
 const VoteButtons = ({
   voteCounts,
@@ -95,13 +97,14 @@ const VoteButtons = ({
 
   return (
     <div
-      className="flex min-w-[44px] flex-col items-center gap-0.5 bg-[#f6f7f8] px-1.5 py-2.5"
+      className="flex w-10 shrink-0 flex-col items-center gap-0.5 border-r border-border py-2.5"
       aria-label="帖子投票控件"
     >
       <span
         className={cn(
-          "min-h-4 text-center text-xs font-bold leading-4",
-          rank === undefined ? "text-[#ff4500]" : "text-[#828fff]",
+          voteStatBase,
+          "text-xs font-bold",
+          rank === undefined ? "text-upvote" : "text-primary",
         )}
         aria-label={rank === undefined ? "赞成数" : `热门第 ${rank} 名`}
       >
@@ -111,9 +114,7 @@ const VoteButtons = ({
         type="button"
         className={cn(
           voteButtonBase,
-          hasUpvoted || false
-            ? "bg-[#fff0ea] text-[#ff4500] hover:bg-[#ffe1d5]"
-            : "hover:text-[#ff4500]",
+          hasUpvoted ? "text-upvote hover:text-upvote" : "hover:text-upvote",
         )}
         onClick={onUpvote}
         disabled={isVoting}
@@ -123,22 +124,23 @@ const VoteButtons = ({
       </button>
       <span
         className={cn(
-          "min-h-4 text-center text-[13px] font-bold leading-4",
-          rank === undefined ? "text-gray-900" : "text-[#ff4500]",
+          voteStatBase,
+          "text-[13px] font-bold",
+          rank === undefined ? "text-text" : "text-upvote",
         )}
       >
         {rank === undefined ? total : upvotes}
       </span>
-      <span className="min-h-4 text-center text-xs font-bold leading-4 text-[#7193ff]">
+      <span className={cn(voteStatBase, "text-xs font-bold text-downvote")}>
         {downvotes}
       </span>
       <button
         type="button"
         className={cn(
           voteButtonBase,
-          hasDownvoted || false
-            ? "bg-[#eef2ff] text-[#7193ff] hover:bg-[#e0e7ff]"
-            : "hover:text-[#7193ff]",
+          hasDownvoted
+            ? "text-downvote hover:text-downvote"
+            : "hover:text-downvote",
         )}
         onClick={onDownvote}
         disabled={isVoting}
@@ -157,12 +159,12 @@ const PostHeader = ({
   creationTime,
 }: PostHeaderProps) => {
   return (
-    <div className="mb-2 flex flex-wrap items-center gap-2 text-xs text-gray-500">
+    <div className="mb-2 flex flex-wrap items-center gap-1.5 text-xs text-text-faint">
       <UserAvatar username={author?.username} size="sm" />
       {author ? (
         <Link
           to={`/u/${author.username}`}
-          className="text-gray-500 no-underline hover:underline"
+          className="text-text-subtle no-underline hover:text-text hover:underline"
         >
           u/{author.username}
         </Link>
@@ -172,16 +174,16 @@ const PostHeader = ({
 
       {showSubreddit && subreddit && (
         <>
-          <span>-</span>
+          <span className="text-border-strong">·</span>
           <Link
             to={`/r/${subreddit.name}`}
-            className="font-medium text-blue-600 no-underline hover:underline"
+            className="font-medium text-text-muted no-underline hover:text-primary hover:underline"
           >
             r/{subreddit.name}
           </Link>
         </>
       )}
-      <span>-</span>
+      <span className="text-border-strong">·</span>
       <span>{formatTimestamp(creationTime)}</span>
     </div>
   );
@@ -198,11 +200,11 @@ const PostContent = ({
   if (expandedView) {
     return (
       <>
-        <TitleTag className="m-0 mb-4 wrap-anywhere text-[28px] font-medium text-gray-900">
+        <TitleTag className="m-0 mb-3 wrap-anywhere text-[22px] font-semibold leading-snug text-text sm:text-2xl">
           {title}
         </TitleTag>
         {imageUrl && (
-          <div className="my-4 flex justify-center overflow-hidden rounded-xs">
+          <div className="my-3 flex justify-center overflow-hidden rounded-sm border border-border">
             <img
               src={imageUrl}
               alt="帖子图片"
@@ -211,7 +213,7 @@ const PostContent = ({
           </div>
         )}
         {body && (
-          <p className="m-0 whitespace-pre-wrap wrap-anywhere text-base leading-relaxed text-gray-900">
+          <p className="m-0 whitespace-pre-wrap wrap-anywhere text-[15px] leading-relaxed text-text-muted">
             {body}
           </p>
         )}
@@ -220,19 +222,19 @@ const PostContent = ({
   }
 
   return (
-    <div className="grid min-h-24 grid-cols-1 items-start gap-3 md:grid-cols-[minmax(0,1fr)_auto] md:gap-6">
+    <div className="grid min-h-20 grid-cols-1 items-start gap-3 md:grid-cols-[minmax(0,1fr)_auto] md:gap-5">
       <div className="min-w-0">
-        <TitleTag className="m-0 mb-2.5 wrap-anywhere text-xl font-medium text-gray-900">
+        <TitleTag className="m-0 mb-1.5 wrap-anywhere text-base font-semibold leading-snug text-text sm:text-lg">
           {title}
         </TitleTag>
         {body && (
-          <p className="m-0 whitespace-pre-wrap wrap-anywhere text-sm leading-normal text-gray-900">
+          <p className="m-0 line-clamp-3 whitespace-pre-wrap wrap-anywhere text-sm leading-normal text-text-subtle">
             {body}
           </p>
         )}
       </div>
       {imageUrl && (
-        <div className="mt-0.5 aspect-video w-full max-w-[240px] overflow-hidden rounded-xs bg-gray-100 md:w-44 md:max-w-none">
+        <div className="mt-0.5 aspect-video w-full max-w-[200px] overflow-hidden rounded-sm border border-border bg-surface-2 md:w-36 md:max-w-none">
           <img
             src={imageUrl}
             alt="帖子缩略图"
@@ -262,30 +264,30 @@ const CommentSection = ({
   };
 
   return (
-    <div className="mt-3 border-t border-gray-200 pt-3">
+    <div className="mt-3 border-t border-border pt-3">
       {signedIn ? (
         <form
-          className="mb-3.5 flex flex-col items-stretch gap-2 sm:items-end"
+          className="mb-3 flex flex-col items-stretch gap-2 sm:items-end"
           onSubmit={handleSubmit}
         >
           <textarea
             value={newComment}
             onChange={(event) => setNewComment(event.target.value)}
-            placeholder="写下你的评论"
-            className="min-h-[92px] w-full resize-y rounded-xs border border-gray-300 bg-white px-3 py-2.5 text-sm leading-snug text-gray-900 outline-none placeholder:text-gray-500 focus:border-blue-600 focus:shadow-[0_0_0_1px_#0079d3] disabled:cursor-not-allowed disabled:bg-gray-100"
+            placeholder="写下你的回复"
+            className="min-h-[80px] w-full resize-y rounded-sm border border-border bg-surface-1 px-3 py-2 text-sm leading-snug text-text outline-none placeholder:text-text-faint focus:border-ring disabled:cursor-not-allowed disabled:bg-surface-2"
             disabled={isSubmitting}
           />
           <Button
             type="submit"
             size="sm"
-            className="w-full min-w-24 rounded-full bg-[#828fff]/80 text-[13px] font-bold text-white hover:bg-[#828fff] sm:w-auto"
+            className="w-full min-w-20 rounded-sm bg-primary text-xs font-semibold text-primary-foreground hover:bg-accent-hover sm:w-auto"
             disabled={isSubmitting || !newComment.trim()}
           >
-            {isSubmitting ? "评论发布中..." : "评论"}
+            {isSubmitting ? "发布中..." : "回复"}
           </Button>
         </form>
       ) : (
-        <p className="mb-3 text-[13px] text-gray-500">登录后即可发表评论。</p>
+        <p className="mb-3 text-[13px] text-text-faint">登录后即可回复。</p>
       )}
 
       <div className="flex flex-col gap-2">
@@ -387,8 +389,8 @@ const PostCard = ({
   return (
     <article
       className={cn(
-        "flex w-full overflow-hidden rounded-xs border border-gray-300 bg-white",
-        expandedView && "rounded-none border-0 shadow-sm",
+        "flex w-full overflow-hidden rounded-sm border border-border bg-surface-1 transition-colors duration-160 hover:border-border-strong",
+        expandedView && "border-border",
       )}
     >
       <VoteButtons
@@ -400,7 +402,7 @@ const PostCard = ({
         onUpvote={() => handleVote("upvote")}
         onDownvote={() => handleVote("downvote")}
       />
-      <div className="min-w-0 flex-1 px-[18px] pt-3.5 pb-3 text-inherit no-underline">
+      <div className="min-w-0 flex-1 px-3.5 pt-3 pb-2.5 text-inherit no-underline sm:px-4">
         <PostHeader
           author={post.author}
           subreddit={post.subreddit}
@@ -414,38 +416,39 @@ const PostCard = ({
           expandedView={expandedView}
         />
         {(deleteError || voteError) && (
-          <div className="mt-2 text-[13px] leading-snug text-orange-700">
+          <div className="mt-2 text-[13px] leading-snug text-danger">
             {deleteError || voteError}
           </div>
         )}
-        <div className="mt-4 flex gap-[18px] md:mt-7">
+        <div className="mt-3 flex flex-wrap gap-2 sm:mt-4">
           <Button
             type="button"
             size="sm"
-            className="rounded-full bg-[#828fff]/80 px-3 text-xs font-bold text-white hover:bg-[#828fff]"
+            variant="ghost"
+            className="h-8 rounded-sm px-2 text-xs font-medium text-text-subtle hover:bg-surface-3 hover:text-text"
             onClick={handleOpenComments}
           >
-            <FaRegCommentAlt />
-            <span>{post.commentCount} 条评论</span>
+            <FaRegCommentAlt className="size-3.5" />
+            <span>{post.commentCount} 条回复</span>
           </Button>
           {ownedByCurrentUser && (
             <Button
               type="button"
               variant="ghost"
               size="sm"
-              className="rounded-xs px-2 text-xs text-red-500 hover:bg-red-500/10 hover:text-red-700"
+              className="h-8 rounded-sm px-2 text-xs text-danger hover:bg-danger/10 hover:text-danger"
               onClick={handleDelete}
               disabled={isDeleting}
               aria-label="删除帖子"
             >
-              <FaTrash />
+              <FaTrash className="size-3" />
               <span>{isDeleting ? "删除中..." : "删除"}</span>
             </Button>
           )}
         </div>
 
         {commentError && (
-          <div className="mt-2 text-[13px] leading-snug text-orange-700">
+          <div className="mt-2 text-[13px] leading-snug text-danger">
             {commentError}
           </div>
         )}

@@ -62,21 +62,19 @@ const CreateCommunityModal = ({
 
   return (
     <>
-      {/* 半透明遮罩 */}
       <div
-        className="fixed inset-0 z-[1000] bg-black/50"
+        className="fixed inset-0 z-[1000] bg-foreground/40"
         onClick={onClose}
       />
 
-      {/* 居中面板 */}
-      <div className="fixed top-1/2 left-1/2 z-[1001] w-full max-w-[480px] -translate-x-1/2 -translate-y-1/2 rounded-xs bg-white">
-        <div className="flex items-center justify-between border-b border-gray-200 p-4">
-          <h2 className="m-0 text-base font-medium text-gray-900">创建社区</h2>
+      <div className="fixed top-1/2 left-1/2 z-[1001] w-full max-w-[440px] -translate-x-1/2 -translate-y-1/2 rounded-sm border border-border bg-surface-1 shadow-sm">
+        <div className="flex items-center justify-between border-b border-border px-4 py-3">
+          <h2 className="m-0 text-sm font-semibold text-text">创建社区</h2>
           <Button
             type="button"
             variant="ghost"
             size="icon"
-            className="size-6 text-2xl leading-none text-gray-500 hover:bg-gray-100 hover:text-gray-900"
+            className="size-7 text-lg leading-none text-text-subtle hover:bg-surface-3 hover:text-text"
             onClick={onClose}
             aria-label="关闭创建社区弹窗"
           >
@@ -84,16 +82,15 @@ const CreateCommunityModal = ({
           </Button>
         </div>
 
-        <form className="px-4 py-6" onSubmit={handleSubmit}>
-          <div className="relative mb-6">
+        <form className="px-4 py-5" onSubmit={handleSubmit}>
+          <div className="relative mb-5">
             <label
               htmlFor="name"
-              className="mb-2 block font-medium text-gray-900"
+              className="mb-1.5 block text-sm font-medium text-text"
             >
               名称
             </label>
-            {/* 前缀 r/：absolute 叠在 input 左侧 */}
-            <span className="pointer-events-none absolute top-[38px] left-3 text-sm text-gray-500">
+            <span className="pointer-events-none absolute top-[34px] left-3 text-sm text-text-faint">
               r/
             </span>
             <input
@@ -104,19 +101,20 @@ const CreateCommunityModal = ({
               placeholder="社区名称"
               maxLength={21}
               disabled={isLoading}
-              className="input w-full pl-7 disabled:cursor-not-allowed disabled:bg-gray-100"
+              className="input w-full pl-7 disabled:cursor-not-allowed disabled:bg-surface-2"
             />
-            <p className="mt-1 text-xs text-gray-500">
+            <p className="mt-1 text-xs text-text-faint">
               社区名称创建后无法修改，包括大小写。
             </p>
           </div>
 
-          <div className="mb-6">
+          <div className="mb-5">
             <label
               htmlFor="description"
-              className="mb-2 block font-medium text-gray-900"
+              className="mb-1.5 block text-sm font-medium text-text"
             >
-              描述 <span className="font-normal text-gray-500">（可选）</span>
+              描述{" "}
+              <span className="font-normal text-text-faint">（可选）</span>
             </label>
             <textarea
               id="description"
@@ -125,20 +123,20 @@ const CreateCommunityModal = ({
               placeholder="社区描述（可选）"
               maxLength={100}
               disabled={isLoading}
-              className="input min-h-[120px] w-full resize-y disabled:cursor-not-allowed disabled:bg-gray-100"
+              className="input min-h-[100px] w-full resize-y disabled:cursor-not-allowed disabled:bg-surface-2"
             />
           </div>
 
           {error && (
-            <div className="mb-4 text-sm text-red-600">{error}</div>
+            <div className="mb-4 text-sm text-danger">{error}</div>
           )}
 
-          <div className="mt-6 flex justify-end gap-2">
+          <div className="mt-5 flex justify-end gap-2">
             <Button
               type="button"
               variant="outline"
               size="sm"
-              className="rounded-full border-blue-600 text-blue-600 hover:bg-blue-600/5 hover:text-blue-600"
+              className="rounded-sm"
               onClick={onClose}
               disabled={isLoading}
             >
@@ -147,7 +145,7 @@ const CreateCommunityModal = ({
             <Button
               type="submit"
               size="sm"
-              className="rounded-full"
+              className="rounded-sm bg-primary font-semibold text-primary-foreground hover:bg-accent-hover"
               disabled={isLoading}
             >
               {isLoading ? "创建中..." : "创建社区"}

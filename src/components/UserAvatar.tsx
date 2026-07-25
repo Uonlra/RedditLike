@@ -1,5 +1,4 @@
 import { cn } from "../lib/utils";
-import { Avatar, AvatarFallback } from "./ui/avatar";
 
 interface UserAvatarProps {
   username?: string | null;
@@ -12,18 +11,30 @@ const getInitial = (username?: string | null) => {
   return trimmedUsername ? trimmedUsername[0].toUpperCase() : "?";
 };
 
-const UserAvatar = ({ username, className, size = "default" }: UserAvatarProps) => {
+const sizeClass = {
+  sm: "text-xs",
+  default: "text-sm",
+  lg: "text-base",
+} as const;
+
+const UserAvatar = ({
+  username,
+  className,
+  size = "default",
+}: UserAvatarProps) => {
   return (
-    <Avatar size={size} className={className} aria-label={username ?? "已删除用户"}>
-      <AvatarFallback
-        className={cn(
-          "bg-[#eef2ff] font-semibold text-[#5e6ad2]",
-          !username && "bg-gray-100 text-gray-500",
-        )}
-      >
-        {getInitial(username)}
-      </AvatarFallback>
-    </Avatar>
+    <span
+      className={cn(
+        "inline-flex shrink-0 items-center justify-center font-semibold leading-none",
+        username ? "text-primary" : "text-text-faint",
+        sizeClass[size],
+        className,
+      )}
+      aria-label={username ?? "已删除用户"}
+      aria-hidden={false}
+    >
+      {getInitial(username)}
+    </span>
   );
 };
 

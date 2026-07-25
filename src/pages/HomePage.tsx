@@ -1,11 +1,7 @@
 import { Feed } from "../components/Feed";
 
 const HomePage = () => {
-  return (
-    <div className="home-page">
-      <Feed />
-    </div>
-  );
+  return <Feed />;
 };
 
 export default HomePage;

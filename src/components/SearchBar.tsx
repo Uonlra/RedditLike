@@ -97,19 +97,18 @@ const SearchBar = () => {
 
   return (
     <form
-      className="relative mx-4 max-w-[600px] flex-1"
+      className="relative mx-2 max-w-[520px] flex-1 sm:mx-4"
       onSubmit={handleSubmit}
       role="search"
     >
-      {/* 输入容器：relative 供图标绝对定位参考；focus-within 改变整块外观 */}
-      <div className="relative flex h-9 w-full items-center rounded-xs border border-gray-200 bg-gray-100 px-3 transition-[border-color,background-color] duration-200 focus-within:border-blue-600 focus-within:bg-white">
+      <div className="relative flex h-9 w-full items-center rounded-sm border border-border bg-surface-2 px-3 transition-[border-color,background-color] duration-160 focus-within:border-ring focus-within:bg-surface-1">
         <FaSearch
-          className="mr-2 shrink-0 text-sm text-gray-500"
+          className="mr-2 shrink-0 text-xs text-text-faint"
           aria-hidden="true"
         />
         <input
           type="search"
-          className="min-w-0 w-full flex-1 border-0 bg-transparent text-sm text-gray-900 outline-none placeholder:text-gray-500"
+          className="min-w-0 w-full flex-1 border-0 bg-transparent text-sm text-text outline-none placeholder:text-text-faint"
           placeholder={
             currentSubreddit
               ? `在 r/${currentSubreddit} 中搜索帖子`
@@ -119,21 +118,20 @@ const SearchBar = () => {
           onChange={handleSearch}
           onFocus={handleFocus}
           onBlur={handleBlur}
-          aria-label="搜索 RedditLike"
+          aria-label="搜索"
           autoComplete="off"
         />
         {currentSubreddit && (
-          <div className="ml-2 max-w-40 truncate border-l border-gray-200 pl-2 text-xs font-semibold text-blue-600">
+          <div className="ml-2 max-w-32 truncate border-l border-border pl-2 text-xs font-medium text-text-subtle">
             r/{currentSubreddit}
           </div>
         )}
       </div>
 
-      {/* 下拉：absolute + top-full，相对 form(relative) 定位 */}
       {isActive && (
-        <div className="absolute top-[calc(100%+4px)] right-0 left-0 z-50 max-h-[400px] overflow-y-auto rounded-xs border border-gray-200 bg-white shadow-lg">
+        <div className="absolute top-[calc(100%+4px)] right-0 left-0 z-50 max-h-[400px] overflow-y-auto rounded-sm border border-border bg-surface-1 shadow-sm">
           {!shouldSearch ? (
-            <div className="p-4 text-center text-sm text-gray-500">
+            <div className="p-4 text-center text-sm text-text-subtle">
               <p className="m-0">
                 {currentSubreddit
                   ? "搜索当前社区中的帖子。"
@@ -141,7 +139,7 @@ const SearchBar = () => {
               </p>
             </div>
           ) : isLoading ? (
-            <div className="p-4 text-center text-sm text-gray-500">
+            <div className="p-4 text-center text-sm text-text-subtle">
               <p className="m-0">搜索中...</p>
             </div>
           ) : results && results.length > 0 ? (
@@ -150,18 +148,18 @@ const SearchBar = () => {
                 <li key={`${result.type}-${result._id}`}>
                   <button
                     type="button"
-                    className="flex min-h-12 w-full cursor-pointer items-center border-0 bg-transparent px-3 py-2 text-left text-inherit hover:bg-gray-100 focus-visible:bg-gray-100 focus-visible:outline-none"
+                    className="flex min-h-11 w-full cursor-pointer items-center border-0 bg-transparent px-3 py-2 text-left text-inherit hover:bg-surface-2 focus-visible:bg-surface-2 focus-visible:outline-none"
                     onMouseDown={(event) => event.preventDefault()}
                     onClick={() => handleResultClick(result)}
                   >
-                    <span className="mr-3 inline-flex h-6 w-[76px] shrink-0 items-center justify-center rounded-full bg-blue-50 text-[11px] font-bold text-blue-600">
+                    <span className="mr-3 inline-flex h-5 w-12 shrink-0 items-center justify-center rounded-sm border border-border bg-surface-2 text-[10px] font-semibold text-text-subtle">
                       {getLabelForType(result.type)}
                     </span>
                     <span className="flex min-w-0 flex-col gap-0.5">
-                      <span className="truncate text-sm font-semibold text-gray-900">
+                      <span className="truncate text-sm font-medium text-text">
                         {result.title}
                       </span>
-                      <span className="truncate text-xs text-gray-500">
+                      <span className="truncate text-xs text-text-faint">
                         r/{result.name}
                       </span>
                     </span>
@@ -170,7 +168,7 @@ const SearchBar = () => {
               ))}
             </ul>
           ) : (
-            <div className="p-4 text-center text-sm text-gray-500">
+            <div className="p-4 text-center text-sm text-text-subtle">
               <p className="m-0">没有找到结果。</p>
             </div>
           )}

@@ -13,23 +13,23 @@ interface CommentProps {
 
 const Comment = ({ comment }: CommentProps) => {
   return (
-    <div className="rounded-xs border border-gray-200 bg-white px-3 py-2.5 hover:border-gray-300">
-      <div className="mb-1.5 flex flex-wrap items-center gap-1.5 text-xs text-gray-500">
+    <div className="rounded-sm border border-border bg-surface-1 px-3 py-2.5">
+      <div className="mb-1.5 flex flex-wrap items-center gap-1.5 text-xs text-text-faint">
         <UserAvatar username={comment.author?.username} size="sm" />
         {comment.author ? (
           <Link
             to={`/u/${comment.author.username}`}
-            className="font-semibold text-gray-900 no-underline hover:text-blue-600 hover:underline"
+            className="font-medium text-text-muted no-underline hover:text-primary hover:underline"
           >
             u/{comment.author.username}
           </Link>
         ) : (
-          <span className="font-semibold text-gray-900">u/已删除</span>
+          <span className="font-medium text-text-muted">u/已删除</span>
         )}
-        <span>-</span>
+        <span className="text-border-strong">·</span>
         <span>{new Date(comment._creationTime).toLocaleString("zh-CN")}</span>
       </div>
-      <div className="m-0 whitespace-pre-wrap wrap-anywhere text-sm leading-normal text-gray-900">
+      <div className="m-0 whitespace-pre-wrap wrap-anywhere text-sm leading-relaxed text-text-muted">
         {comment.body}
       </div>
     </div>

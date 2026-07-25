@@ -15,32 +15,33 @@ const PostPage = () => {
 
   if (post === undefined) {
     return (
-      <div className="flex min-h-[240px] items-center justify-center pt-[69px] text-lg text-gray-900">
-        加载中...
+      <div className="page-shell">
+        <div className="feed-column py-8 text-sm text-text-subtle">加载中...</div>
       </div>
     );
   }
 
   if (post === null) {
     return (
-      <div className="flex min-h-[240px] items-center justify-center pt-[69px] text-lg text-gray-900">
-        未找到帖子。
+      <div className="page-shell">
+        <div className="feed-column surface px-5 py-10 text-center text-sm text-text-subtle">
+          未找到帖子。
+        </div>
       </div>
     );
   }
 
   return (
-    <div className="pt-[69px]">
-      <div className="mx-auto max-w-[1320px] px-5">
-        <div className="mb-2.5">
-          <button
-            type="button"
-            onClick={() => navigate(-1)}
-            className="flex cursor-pointer items-center gap-2.5 border-0 bg-transparent p-0 font-inherit text-gray-900 hover:text-gray-500"
-          >
-            <FaArrowLeft /> 返回
-          </button>
-        </div>
+    <div className="page-shell">
+      <div className="feed-column">
+        <button
+          type="button"
+          onClick={() => navigate(-1)}
+          className="mb-1 !flex !h-auto !min-h-0 !w-fit !cursor-pointer !items-center !gap-1.5 !rounded-none !border-0 !bg-transparent !p-0 text-sm font-medium text-text-subtle hover:!bg-transparent hover:text-text"
+        >
+          <FaArrowLeft className="size-3 shrink-0" aria-hidden="true" />
+          返回
+        </button>
         <PostCard post={post} showSubreddit expandedView />
       </div>
     </div>
