@@ -4,6 +4,7 @@ import type { FormEvent } from "react";
 import { FaRegCommentAlt, FaTrash } from "react-icons/fa";
 import { TbArrowBigDown, TbArrowBigUp } from "react-icons/tb";
 import { Link, useNavigate } from "react-router-dom";
+import { toast } from "sonner";
 import { api } from "../../convex/_generated/api";
 import type { Doc, Id } from "../../convex/_generated/dataModel";
 import { cn } from "../lib/utils";
@@ -313,12 +314,9 @@ const PostCard = ({
   const voteCounts = useQuery(api.vote.getVoteCounts, { postId: post._id });
   const hasUpvoted = useQuery(api.vote.hasUpvoted, { postId: post._id });
   const hasDownvoted = useQuery(api.vote.hasDownvoted, { postId: post._id });
-  const [deleteError, setDeleteError] = useState("");
   const [isDeleting, setIsDeleting] = useState(false);
   const [showComments, setShowComments] = useState(expandedView);
-  const [commentError, setCommentError] = useState("");
   const [isSubmittingComment, setIsSubmittingComment] = useState(false);
-  const [voteError, setVoteError] = useState("");
   const [isVoting, setIsVoting] = useState(false);
   const ownedByCurrentUser = currentUser?._id === post.authorId;
 
@@ -332,7 +330,6 @@ const PostCard = ({
   };
 
   const handleVote = async (voteType: "upvote" | "downvote") => {
-    setVoteError("");
     setIsVoting(true);
 
     try {
@@ -342,43 +339,47 @@ const PostCard = ({
         await toggleDownvote({ postId: post._id });
       }
     } catch (err) {
-      setVoteError(
-        err instanceof Error ? err.message : "投票失败，请稍后重试。",
-      );
+      toast.error("投票失败", {
+        description:
+          err instanceof Error ? err.message : "请稍后重试。",
+      });
     } finally {
       setIsVoting(false);
     }
   };
 
   const handleSubmitComment = async (content: string) => {
-    setCommentError("");
     setIsSubmittingComment(true);
 
     try {
       await createComment({ postId: post._id, body: content });
+      toast.success("评论已发布");
     } catch (err) {
-      setCommentError(
-        err instanceof Error ? err.message : "评论发布失败，请稍后重试。",
-      );
+      toast.error("评论发布失败", {
+        description:
+          err instanceof Error ? err.message : "请稍后重试。",
+      });
     } finally {
       setIsSubmittingComment(false);
     }
   };
 
   const handleDelete = async () => {
+    // Day 14 再用 AlertDialog 替换 window.confirm
     if (!window.confirm("确认要删除这篇帖子吗？")) return;
 
-    setDeleteError("");
     setIsDeleting(true);
     try {
       await deletePost({ id: post._id });
+      toast.success("帖子已删除");
       if (expandedView) {
         navigate(post.subreddit ? `/r/${post.subreddit.name}` : "/");
       }
     } catch (err) {
-      setDeleteError(
-        err instanceof Error ? err.message : "删除帖子失败，请稍后重试。",
-      );
+      toast.error("删除帖子失败", {
+        description:
+          err instanceof Error ? err.message : "请稍后重试。",
+      });
     } finally {
       setIsDeleting(false);
     }
@@ -413,11 +414,6 @@ const PostCard = ({
           imageUrl={post.imageUrl}
           expandedView={expandedView}
         />
-        {(deleteError || voteError) && (
-          <div className="mt-2 text-[13px] leading-snug text-orange-700">
-            {deleteError || voteError}
-          </div>
-        )}
         <div className="mt-4 flex gap-[18px] md:mt-7">
           <Button
             type="button"
@@ -444,11 +440,6 @@ const PostCard = ({
           )}
         </div>
 
-        {commentError && (
-          <div className="mt-2 text-[13px] leading-snug text-orange-700">
-            {commentError}
-          </div>
-        )}
         {(showComments || expandedView) && (
           <CommentSection
             comments={comments ?? []}

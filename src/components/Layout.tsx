@@ -1,5 +1,6 @@
 import { Outlet } from "react-router-dom";
 import Navbar from "./Navbar";
+import { Toaster } from "./ui/sonner";
 
 const Layout = () => {
   return (
@@ -8,6 +9,7 @@ const Layout = () => {
       <div className="w-full flex-1 px-4 pt-16">
         <Outlet />
       </div>
+      <Toaster />
     </div>
   );
 };
