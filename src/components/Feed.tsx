@@ -8,10 +8,10 @@ export function Feed() {
 
   if (topPosts === undefined) {
     return (
-      <div className="page-shell">
-        <section className="feed-column" aria-busy="true" aria-label="热门帖子">
-          <h1 className="m-0 text-lg font-semibold text-text">热门</h1>
-          {Array.from({ length: 8 }).map((_, index) => (
+      <div className="grid w-full grid-cols-1 p-2.5">
+        <section className="mx-auto flex w-full max-w-[960px] flex-col gap-2.5 rounded-xs bg-white p-5 shadow-sm">
+          <div className="mb-1 text-lg font-medium text-gray-900">热门帖子</div>
+          {Array.from({ length: 10 }).map((_, index) => (
             <PostCardSkeleton key={index} />
           ))}
         </section>
@@ -20,16 +20,12 @@ export function Feed() {
   }
 
   return (
-    <div className="page-shell">
-      <section className="feed-column" aria-label="热门帖子">
-        <div className="flex items-baseline justify-between gap-3">
-          <h1 className="m-0 text-lg font-semibold text-text">热门</h1>
-          <span className="text-xs text-text-faint">按讨论热度</span>
-        </div>
-
+    <div className="grid w-full grid-cols-1 p-2.5">
+      <div className="mx-auto flex w-full max-w-[960px] flex-col gap-3 rounded-xs bg-white p-5 shadow-sm">
+        <h2 className="mb-4 text-lg font-medium text-gray-900">热门帖子</h2>
         {topPosts.length === 0 ? (
-          <div className="surface px-5 py-10 text-center text-sm text-text-subtle">
-            暂无帖子。创建社区后发布第一篇。
+          <div className="py-6 text-center text-sm text-gray-500">
+            暂无热门帖子，发布第一篇帖子吧。
           </div>
         ) : (
           <div className="flex w-full flex-col gap-2.5">
@@ -43,7 +39,7 @@ export function Feed() {
             ))}
           </div>
         )}
-      </section>
+      </div>
     </div>
   );
 }

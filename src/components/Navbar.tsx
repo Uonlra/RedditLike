@@ -1,34 +1,42 @@
 import { SignInButton, UserButton, useUser } from "@clerk/react";
 import { Authenticated, Unauthenticated } from "convex/react";
-import { useState } from "react";
-import { FaPlus, FaUser } from "react-icons/fa";
+import { FaReddit, FaUser } from "react-icons/fa";
 import { Link, useNavigate } from "react-router-dom";
-import CreateDropdown from "./CreateDowndown";
+import CreateDropdown from "./CreateDropdown";
 import SearchBar from "./SearchBar";
 import { Button } from "./ui/button";
 
 const iconButtonClassName =
-  "size-8 rounded-sm text-text-subtle hover:bg-surface-3 hover:text-text [&_svg]:size-4";
+  "size-8 rounded-sm text-gray-900 hover:bg-black/10 hover:text-gray-900 [&_svg]:size-5";
 
 const Navbar = () => {
-  const [showDropdown, setShowDropdown] = useState(false);
   const { user } = useUser();
   const navigate = useNavigate();
 
   return (
-    <nav className="fixed top-0 z-[100] h-[var(--nav-height)] w-full border-b border-border bg-surface-1">
-      <div className="mx-auto flex h-full w-full max-w-[var(--page-max)] items-center justify-between gap-2 px-4">
+    <nav className="fixed top-0 z-[100] h-[49px] w-full border-b border-gray-200 bg-white">
+      <div className="mx-auto flex h-full w-full max-w-312 items-center justify-between gap-2 px-5">
         <Link
           to="/"
-          className="flex shrink-0 items-center text-inherit no-underline"
+          className="flex items-center text-inherit no-underline hover:opacity-80"
           aria-label="返回首页"
         >
-          <span className="rounded-sm px-1.5 py-0.5 text-[15px] font-semibold tracking-tight text-text hover:bg-surface-3">
-            Forum
-          </span>
+          <div className="flex min-w-fit cursor-pointer items-center gap-2 rounded-xs px-2 py-0.5 hover:bg-black/10">
+            <FaReddit className="size-8 text-[#FF4500]" />
+            <span className="hidden whitespace-nowrap text-[1.375rem] font-medium text-gray-900 md:inline">
+              reddit
+            </span>
+          </div>
         </Link>
 
         <SearchBar />
+
+        <Link
+          to="/charts"
+          className="hidden shrink-0 text-sm font-medium text-gray-700 no-underline hover:text-gray-900 sm:inline"
+        >
+          图表
+        </Link>
 
         <div className="flex min-w-fit items-center gap-1">
           <Unauthenticated>
@@ -36,7 +44,7 @@ const Navbar = () => {
               <Button
                 type="button"
                 size="sm"
-                className="min-w-16 shrink-0 rounded-sm bg-primary px-3 font-semibold text-primary-foreground hover:bg-accent-hover"
+                className="min-w-20 shrink-0 rounded-full bg-[#FF4500] px-4 font-bold text-white hover:bg-[#FF5722]"
               >
                 登录
               </Button>
@@ -44,22 +52,7 @@ const Navbar = () => {
           </Unauthenticated>
 
           <Authenticated>
-            <div className="relative">
-              <Button
-                type="button"
-                variant="ghost"
-                size="icon"
-                className={iconButtonClassName}
-                onClick={() => setShowDropdown((isOpen) => !isOpen)}
-                aria-label="创建"
-              >
-                <FaPlus />
-              </Button>
-              <CreateDropdown
-                isOpen={showDropdown}
-                onClose={() => setShowDropdown(false)}
-              />
-            </div>
+            <CreateDropdown />
 
             <Button
               type="button"
