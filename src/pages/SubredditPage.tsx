@@ -3,34 +3,7 @@ import { Link, useParams } from "react-router-dom";
 import { api } from "../../convex/_generated/api";
 import PostCard from "../components/PostCard";
 
-/**
- * SubredditPage — 社区页（hero + 帖子列表 + 关于侧栏）。
- *
- * ── 知识点：双栏 grid 的 mobile-first 改写 ──
- *   原 CSS：默认 minmax(0,1fr) 336px，@media (max-width:860px) 变 1fr。
- *   迁移：grid-cols-1 lg:grid-cols-[minmax(0,1fr)_336px]
- *     - 基线单栏（手机/平板）
- *     - ≥1024px 双栏（860→1024 取舍见 Day 4 Q5）
- *   minmax(0,1fr) 防止 flex/grid 子项被长内容撑破。
- *   文档：https://tailwindcss.com/docs/grid-template-columns
- *
- * ── 知识点：order 重排侧栏 ──
- *   原 CSS：≤860 时 .subreddit-about { order: -1 }（侧栏跑到帖子上方）。
- *   迁移：order-first lg:order-none
- *     - 移动端 about 在前；大屏恢复文档顺序（帖子左、about 右）。
- *   文档：https://tailwindcss.com/docs/order
- *
- * ── 知识点：碎片断点 560/860 → sm/lg ──
- *   560px 收紧 padding/头像 → 基线小尺寸，sm: 放大。
- *   860px 双栏 → lg: 双栏。
- *
- * ── 知识点：place-items-center ──
- *   等价于 align-items + justify-items: center，头像/空态一键居中。
- *   文档：https://tailwindcss.com/docs/place-items
- *
- * ── 知识点：任意 grid 轨道 ──
- *   grid-cols-[minmax(0,1fr)_336px] 用方括号写精确轨道宽度。
- */
+
 
 const formatCreatedDate = (timestamp: number) => {
   return new Intl.DateTimeFormat("zh-CN", {

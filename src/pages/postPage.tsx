@@ -5,22 +5,6 @@ import { api } from "../../convex/_generated/api";
 import type { Id } from "../../convex/_generated/dataModel";
 import PostCard from "../components/PostCard";
 
-/**
- * PostPage — 单帖详情页。
- *
- * ── 知识点：加载态用 flex 居中 ──
- *   flex min-h-[240px] items-center justify-center
- *   等价于原 .post-page.loading 的垂直+水平居中。
- *
- * ── 知识点：返回按钮重置默认 button 样式 ──
- *   index.css 全局 button 有 border/background/min-height。
- *   这里用 border-0 bg-transparent p-0 覆盖，做成「文字链接」外观。
- *   这是全局 base 样式与工具类冲突时的标准解法（utilities 压 base）。
- *
- * ── 知识点：navigate(-1) ──
- *   浏览器历史回退，与 Tailwind 无关，但是详情页常见交互。
- */
-
 const PostPage = () => {
   const { postId } = useParams<{ postId: string }>();
   const navigate = useNavigate();

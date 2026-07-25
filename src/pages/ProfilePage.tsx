@@ -3,25 +3,7 @@ import { useParams } from "react-router-dom";
 import { api } from "../../convex/_generated/api";
 import PostCard from "../components/PostCard";
 
-/**
- * ProfilePage — 用户主页。
- *
- * ── 知识点：页面壳层 max-w + mx-auto + pt ──
- *   与 SubredditPage 相同模式：内容居中 + 为 fixed Navbar 垫高。
- *   max-w-[1320px] 对应原 content-container。
- *
- * ── 知识点：rounded-md vs rounded-xs ──
- *   原 Profile 卡片 border-radius: 8px → rounded-md（--radius-md: 8px）。
- *   Subreddit/Feed 多用 4px → rounded-xs。同一项目可并存，不必强行统一。
- *
- * ── 知识点：shadow-sm ──
- *   原 box-shadow: 0 2px 4px rgba(0,0,0,0.05) 近似 shadow-sm。
- *   文档：https://tailwindcss.com/docs/box-shadow
- *
- * ── 知识点：self-center ──
- *   在 flex-col 父级里让「加载更多」按钮水平居中（align-self: center）。
- *   文档：https://tailwindcss.com/docs/align-self
- */
+
 
 const ProfilePage = () => {
   const { username } = useParams<{ username: string }>();

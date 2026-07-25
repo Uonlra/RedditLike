@@ -9,29 +9,7 @@ import type { Id } from "../../convex/_generated/dataModel";
 import { Button } from "../components/ui/button";
 import { cn } from "../lib/utils";
 
-/**
- * SubmitPage — 发帖表单（标题 / 图片 / 正文）。
- *
- * ── 知识点：隐藏原生 file input ──
- *   用 label 包住按钮外观，input 用 sr-only 或 hidden 藏起来。
- *   点击 label 仍会触发文件选择（原生可访问性）。
- *   文档：https://tailwindcss.com/docs/display#hiding-elements
- *
- * ── 知识点：图片预览 + absolute 关闭钮 ──
- *   容器 relative；关闭钮 absolute top-2 right-2。
- *   object-contain 保持比例，不裁切。
- *   文档：https://tailwindcss.com/docs/object-fit
- *
- * ── 知识点：max-w 按页面收窄 ──
- *   发帖页 max-w-[740px] 比 Profile 的 1320px 更窄，表单更易读。
- *   不同页面壳层宽度不同是正常的，不必抽成全局 .content-container。
- *
- * ── 知识点：shadcn Button 处理 disabled 态 ──
- *   提交按钮在 isSubmitting 或标题为空时禁用，Button 组件统一提供禁用样式。
- *
- * ── 知识点：响应式预览宽 ──
- *   原 CSS 固定 500×300；小屏会溢出 → max-w-full w-[500px] 自适应。
- */
+
 
 const MAX_IMAGE_SIZE_BYTES = 5 * 1024 * 1024;
 
