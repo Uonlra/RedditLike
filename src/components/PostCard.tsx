@@ -422,11 +422,11 @@ const PostCard = ({
           imageUrl={post.imageUrl}
           expandedView={expandedView}
         />
-        <div className="mt-4 flex gap-[18px] md:mt-7">
+        <div className="mt-4 flex items-center gap-2.5 md:mt-7">
           <Button
             type="button"
             size="sm"
-            className="rounded-full bg-[#828fff]/80 px-3 text-xs font-bold text-white hover:bg-[#828fff]"
+            className="box-border inline-flex h-8 items-center justify-center gap-1.5 rounded-full border border-transparent bg-[#828fff]/80 px-3 text-xs leading-none font-bold text-white shadow-none hover:bg-[#828fff] active:translate-y-0"
             onClick={handleOpenComments}
           >
             <FaRegCommentAlt />
@@ -437,9 +437,8 @@ const PostCard = ({
               <AlertDialogTrigger asChild>
                 <Button
                   type="button"
-                  variant="ghost"
                   size="sm"
-                  className="rounded-xs px-2 text-xs text-red-500 hover:bg-red-500/10 hover:text-red-700"
+                  className="box-border inline-flex h-8 items-center justify-center gap-1.5 rounded-full border border-gray-200 bg-gray-100 px-3 text-xs leading-none font-bold text-red-600 shadow-none hover:bg-gray-200 hover:text-red-700 active:translate-y-0"
                   disabled={isDeleting}
                   aria-label="删除帖子"
                 >
@@ -447,19 +446,19 @@ const PostCard = ({
                   <span>{isDeleting ? "删除中..." : "删除"}</span>
                 </Button>
               </AlertDialogTrigger>
-              <AlertDialogContent className="border border-gray-200 bg-white text-gray-900 ring-0 sm:max-w-md">
+              <AlertDialogContent className="light-surface sm:max-w-md">
                 <AlertDialogHeader className="sm:text-left">
                   <AlertDialogTitle className="text-gray-900">
                     确认删除这篇帖子？
                   </AlertDialogTitle>
-                  <AlertDialogDescription className="text-gray-500">
+                  <AlertDialogDescription className="light-surface-muted">
                     此操作无法撤销。帖子及其相关数据将被永久删除。
                   </AlertDialogDescription>
                 </AlertDialogHeader>
                 <AlertDialogFooter className="sm:justify-end">
                   <AlertDialogCancel
                     size="sm"
-                    className="border-gray-300 bg-white text-gray-900 hover:bg-gray-100 hover:text-gray-900"
+                    className="light-surface-btn-secondary"
                     disabled={isDeleting}
                   >
                     取消
@@ -467,7 +466,7 @@ const PostCard = ({
                   <AlertDialogAction
                     size="sm"
                     variant="destructive"
-                    className="bg-red-600 text-white hover:bg-red-700 hover:text-white"
+                    className="light-surface-btn-danger"
                     onClick={handleDelete}
                     disabled={isDeleting}
                   >

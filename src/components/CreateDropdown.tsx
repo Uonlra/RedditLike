@@ -13,14 +13,11 @@ import {
 } from "./ui/dropdown-menu";
 
 /**
- * 覆盖 DropdownMenuItem 默认 focus:bg-accent / focus:**:text-accent-foreground。
- * 否则浅色 bg-gray-100 上会被强制成近白字，看起来像「字和背景同色」。
+ * light-surface-item 覆盖 shadcn focus:bg-accent / text-accent-foreground。
+ * 副标题/图标用 light-surface-muted 语义，避免悬停后浅字浅底。
  */
 const menuItemClassName =
-  "min-h-14 cursor-pointer gap-3.5 rounded-sm px-3 py-2 text-gray-900 " +
-  "focus:bg-gray-100 focus:text-gray-900 " +
-  "data-[highlighted]:bg-gray-100 data-[highlighted]:text-gray-900 " +
-  "focus:**:text-gray-900 data-[highlighted]:**:text-gray-900 " +
+  "light-surface-item min-h-14 cursor-pointer gap-3.5 rounded-sm px-3 py-2 " +
   "[&_svg]:text-gray-500 focus:[&_svg]:text-gray-500 data-[highlighted]:[&_svg]:text-gray-500 " +
   "[&_.menu-item-desc]:text-gray-500 focus:[&_.menu-item-desc]:text-gray-500 data-[highlighted]:[&_.menu-item-desc]:text-gray-500";
 
@@ -49,28 +46,28 @@ const CreateDropdown = () => {
 
         <DropdownMenuContent
           align="end"
-          className="w-[330px] border border-gray-200 bg-white p-0 text-gray-900 shadow-md ring-0"
+          className="light-surface z-[200] w-[330px] rounded-sm p-0"
         >
-          <DropdownMenuLabel className="border-b border-gray-200 px-[18px] pt-3.5 pb-3 text-[10px] font-bold tracking-normal text-gray-500 uppercase">
+          <DropdownMenuLabel className="light-surface-muted border-b border-gray-200 px-[18px] pt-3.5 pb-3 text-[10px] font-bold tracking-normal uppercase">
             创建
           </DropdownMenuLabel>
           <DropdownMenuSeparator className="hidden" />
 
-          <div className="px-2 pt-2.5 pb-3">
+          <div className="bg-white px-2 pt-2.5 pb-3">
             {currentSubreddit && (
               <DropdownMenuItem asChild className={menuItemClassName}>
                 <Link
                   to={`/r/${encodeURIComponent(currentSubreddit)}/submit`}
-                  className="flex items-center gap-3.5"
+                  className="flex items-center gap-3.5 bg-transparent text-gray-900"
                 >
-                  <span className="flex size-6 shrink-0 items-center justify-center [&_svg]:size-[15px]">
+                  <span className="flex size-6 shrink-0 items-center justify-center text-gray-500 [&_svg]:size-[15px]">
                     <FaPlus />
                   </span>
                   <span className="flex min-w-0 flex-col">
-                    <span className="text-sm leading-[18px] font-bold">
+                    <span className="text-sm leading-[18px] font-bold text-gray-900">
                       发帖
                     </span>
-                    <span className="menu-item-desc text-xs leading-4">
+                    <span className="menu-item-desc text-xs leading-4 text-gray-500">
                       发布到 r/{currentSubreddit}
                     </span>
                   </span>
@@ -82,12 +79,14 @@ const CreateDropdown = () => {
               className={menuItemClassName}
               onSelect={() => setIsCommunityModalOpen(true)}
             >
-              <span className="flex size-6 shrink-0 items-center justify-center [&_svg]:size-[15px]">
+              <span className="flex size-6 shrink-0 items-center justify-center text-gray-500 [&_svg]:size-[15px]">
                 <FaPlus />
               </span>
               <span className="flex min-w-0 flex-col">
-                <span className="text-sm leading-[18px] font-bold">社区</span>
-                <span className="menu-item-desc text-xs leading-4">
+                <span className="text-sm leading-[18px] font-bold text-gray-900">
+                  社区
+                </span>
+                <span className="menu-item-desc text-xs leading-4 text-gray-500">
                   创建新社区
                 </span>
               </span>

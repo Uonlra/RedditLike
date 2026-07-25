@@ -91,19 +91,19 @@ const CreateCommunityModal = ({
   return (
     <Dialog open={isOpen} onOpenChange={handleOpenChange}>
       <DialogContent
-        className="gap-0 overflow-hidden rounded-xs border border-gray-200 bg-white p-0 text-gray-900 ring-0 sm:max-w-[480px] [&>button]:bg-white [&>button]:text-gray-500 [&>button]:hover:bg-gray-100 [&>button]:hover:text-gray-700"
+        className="light-surface gap-0 overflow-hidden rounded-xs p-0 shadow-md sm:max-w-[480px] [&>button]:light-surface-close"
         showCloseButton={!isLoading}
       >
-        <DialogHeader className="border-b border-gray-200 px-4 py-4 text-left">
+        <DialogHeader className="border-b border-gray-200 bg-white px-4 py-4 text-left">
           <DialogTitle className="text-base font-medium text-gray-900">
             创建社区
           </DialogTitle>
-          <DialogDescription className="text-sm text-gray-500">
+          <DialogDescription className="light-surface-muted text-sm">
             社区名称创建后无法修改，包括大小写。
           </DialogDescription>
         </DialogHeader>
 
-        <form className="space-y-6 px-4 py-6" onSubmit={handleSubmit}>
+        <form className="space-y-6 bg-white px-4 py-6" onSubmit={handleSubmit}>
           <div className="space-y-2">
             <Label
               htmlFor="community-name"
@@ -112,7 +112,7 @@ const CreateCommunityModal = ({
               名称
             </Label>
             <div className="relative">
-              <span className="pointer-events-none absolute top-1/2 left-3 -translate-y-1/2 text-sm text-gray-500">
+              <span className="light-surface-muted pointer-events-none absolute top-1/2 left-3 -translate-y-1/2 text-sm">
                 r/
               </span>
               <Input
@@ -122,11 +122,11 @@ const CreateCommunityModal = ({
                 placeholder="社区名称"
                 maxLength={21}
                 disabled={isLoading}
-                className="border-gray-200 bg-white pl-7 text-gray-900 shadow-none placeholder:text-gray-500 focus-visible:border-blue-600 focus-visible:ring-blue-600/20 disabled:bg-gray-100 dark:bg-white"
+                className="light-surface-input pl-7"
                 aria-invalid={Boolean(error && !name.trim())}
               />
             </div>
-            <p className="text-xs text-gray-500">
+            <p className="light-surface-muted text-xs">
               3–21 个字符，仅字母、数字和下划线。
             </p>
           </div>
@@ -137,7 +137,7 @@ const CreateCommunityModal = ({
               className="font-medium text-gray-900"
             >
               描述{" "}
-              <span className="font-normal text-gray-500">（可选）</span>
+              <span className="light-surface-muted font-normal">（可选）</span>
             </Label>
             <Textarea
               id="community-description"
@@ -146,7 +146,7 @@ const CreateCommunityModal = ({
               placeholder="社区描述（可选）"
               maxLength={100}
               disabled={isLoading}
-              className="min-h-[120px] resize-y border-gray-200 bg-white text-gray-900 shadow-none placeholder:text-gray-500 focus-visible:border-blue-600 focus-visible:ring-blue-600/20 disabled:bg-gray-100 dark:bg-white"
+              className="light-surface-input min-h-[120px] resize-y"
             />
           </div>
 
@@ -161,7 +161,7 @@ const CreateCommunityModal = ({
               <Button
                 type="button"
                 size="sm"
-                className={`${footerButtonShapeClassName} border-gray-300 bg-white text-gray-900 hover:bg-gray-100 hover:text-gray-900`}
+                className={`${footerButtonShapeClassName} light-surface-btn-secondary`}
                 disabled={isLoading}
               >
                 取消
@@ -170,7 +170,7 @@ const CreateCommunityModal = ({
             <Button
               type="submit"
               size="sm"
-              className={`${footerButtonShapeClassName} border-blue-600 bg-blue-600 text-white hover:border-blue-700 hover:bg-blue-700 hover:text-white`}
+              className={`${footerButtonShapeClassName} light-surface-btn-primary`}
               disabled={isLoading}
             >
               {isLoading ? "创建中..." : "创建社区"}
