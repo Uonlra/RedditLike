@@ -10,6 +10,17 @@ import type { Doc, Id } from "../../convex/_generated/dataModel";
 import { cn } from "../lib/utils";
 import Comment from "./Comments";
 import UserAvatar from "./UserAvatar";
+import {
+  AlertDialog,
+  AlertDialogAction,
+  AlertDialogCancel,
+  AlertDialogContent,
+  AlertDialogDescription,
+  AlertDialogFooter,
+  AlertDialogHeader,
+  AlertDialogTitle,
+  AlertDialogTrigger,
+} from "./ui/alert-dialog";
 import { Button } from "./ui/button";
 
 
@@ -365,9 +376,6 @@ const PostCard = ({
   };
 
   const handleDelete = async () => {
-    // Day 14 再用 AlertDialog 替换 window.confirm
-    if (!window.confirm("确认要删除这篇帖子吗？")) return;
-
     setIsDeleting(true);
     try {
       await deletePost({ id: post._id });
@@ -425,18 +433,49 @@ const PostCard = ({
             <span>{post.commentCount} 条评论</span>
           </Button>
           {ownedByCurrentUser && (
-            <Button
-              type="button"
-              variant="ghost"
-              size="sm"
-              className="rounded-xs px-2 text-xs text-red-500 hover:bg-red-500/10 hover:text-red-700"
-              onClick={handleDelete}
-              disabled={isDeleting}
-              aria-label="删除帖子"
-            >
-              <FaTrash />
-              <span>{isDeleting ? "删除中..." : "删除"}</span>
-            </Button>
+            <AlertDialog>
+              <AlertDialogTrigger asChild>
+                <Button
+                  type="button"
+                  variant="ghost"
+                  size="sm"
+                  className="rounded-xs px-2 text-xs text-red-500 hover:bg-red-500/10 hover:text-red-700"
+                  disabled={isDeleting}
+                  aria-label="删除帖子"
+                >
+                  <FaTrash />
+                  <span>{isDeleting ? "删除中..." : "删除"}</span>
+                </Button>
+              </AlertDialogTrigger>
+              <AlertDialogContent className="border border-gray-200 bg-white text-gray-900 ring-0 sm:max-w-md">
+                <AlertDialogHeader className="sm:text-left">
+                  <AlertDialogTitle className="text-gray-900">
+                    确认删除这篇帖子？
+                  </AlertDialogTitle>
+                  <AlertDialogDescription className="text-gray-500">
+                    此操作无法撤销。帖子及其相关数据将被永久删除。
+                  </AlertDialogDescription>
+                </AlertDialogHeader>
+                <AlertDialogFooter className="sm:justify-end">
+                  <AlertDialogCancel
+                    size="sm"
+                    className="border-gray-300 bg-white text-gray-900 hover:bg-gray-100 hover:text-gray-900"
+                    disabled={isDeleting}
+                  >
+                    取消
+                  </AlertDialogCancel>
+                  <AlertDialogAction
+                    size="sm"
+                    variant="destructive"
+                    className="bg-red-600 text-white hover:bg-red-700 hover:text-white"
+                    onClick={handleDelete}
+                    disabled={isDeleting}
+                  >
+                    {isDeleting ? "删除中..." : "确认删除"}
+                  </AlertDialogAction>
+                </AlertDialogFooter>
+              </AlertDialogContent>
+            </AlertDialog>
           )}
         </div>
 
