@@ -9,34 +9,7 @@ import type { Id } from "../../convex/_generated/dataModel";
 import { Button } from "../components/ui/button";
 import { cn } from "../lib/utils";
 
-/**
- * SubmitPage — 发帖表单（标题 / 图片 / 正文）。
- *
- * ── 知识点：隐藏原生 file input ──
- *   用 label 包住按钮外观，input 用 sr-only 或 hidden 藏起来。
- *   点击 label 仍会触发文件选择（原生可访问性）。
- *   文档：https://tailwindcss.com/docs/display#hiding-elements
- *
- * ── 知识点：图片预览 + absolute 关闭钮 ──
- *   容器 relative；关闭钮 absolute top-2 right-2。
- *   object-contain 保持比例，不裁切。
- *   文档：https://tailwindcss.com/docs/object-fit
- *
- * ── 知识点：max-w 按页面收窄 ──
- *   发帖页 max-w-[740px] 比 Profile 的 1320px 更窄，表单更易读。
- *   不同页面壳层宽度不同是正常的，不必抽成全局 .content-container。
- *
- * ── 知识点：shadcn Button 处理 disabled 态 ──
- *   提交按钮在 isSubmitting 或标题为空时禁用，Button 组件统一提供禁用样式。
- *
- * ── 知识点：响应式预览宽 ──
- *   原 CSS 固定 500×300；小屏会溢出 → max-w-full w-[500px] 自适应。
- */
-
 const MAX_IMAGE_SIZE_BYTES = 5 * 1024 * 1024;
-
-const pageShellClassName =
-  "mx-auto max-w-[740px] px-5 pt-[69px] pb-5";
 
 const SubmitPage = () => {
   const { subredditName } = useParams<{ subredditName: string }>();
@@ -135,9 +108,9 @@ const SubmitPage = () => {
 
   if (subreddit === undefined) {
     return (
-      <div className={pageShellClassName}>
-        <div className="rounded-xs border border-gray-300 bg-white p-6">
-          <h1 className="m-0 text-lg font-medium text-gray-900">加载中...</h1>
+      <div className="page-shell">
+        <div className="mx-auto max-w-[640px] surface p-5">
+          <h1 className="m-0 text-base font-semibold text-text">加载中...</h1>
         </div>
       </div>
     );
@@ -145,40 +118,43 @@ const SubmitPage = () => {
 
   if (subreddit === null) {
     return (
-      <div className={pageShellClassName}>
-        <div className="rounded-xs bg-white px-6 py-12 text-center shadow-sm">
-          <h1 className="m-0 mb-3 text-2xl text-gray-900">未找到社区</h1>
-          <p className="m-0 text-gray-500">社区 r/{subredditName} 不存在。</p>
+      <div className="page-shell">
+        <div className="mx-auto max-w-[640px] surface px-6 py-12 text-center">
+          <h1 className="m-0 mb-2 text-xl font-semibold text-text">
+            未找到社区
+          </h1>
+          <p className="m-0 text-sm text-text-subtle">
+            社区 r/{subredditName} 不存在。
+          </p>
         </div>
       </div>
     );
   }
 
   return (
-    <div className={pageShellClassName}>
-      <div className="rounded-xs border border-gray-300 bg-white p-6">
-        <h1 className="m-0 mb-5 text-lg font-medium text-gray-900">
-          在 r/{subreddit.name} 发布帖子
-        </h1>
+    <div className="page-shell">
+      <div className="mx-auto max-w-[640px] surface p-5 sm:p-6">
+        <h1 className="m-0 mb-1 text-lg font-semibold text-text">发帖</h1>
+        <p className="mb-5 text-sm text-text-faint">r/{subreddit.name}</p>
         <form className="flex flex-col gap-4" onSubmit={handleSubmit}>
           <input
             type="text"
             placeholder="标题"
             value={title}
             onChange={(event) => setTitle(event.target.value)}
-            className="w-full rounded-xs border border-gray-200 bg-white p-4 text-lg font-medium text-gray-900 transition-[border-color] duration-200 placeholder:text-gray-500 focus:border-blue-600 focus:outline-none disabled:opacity-60"
+            className="w-full rounded-sm border border-border bg-surface-1 px-3.5 py-3 text-base font-medium text-text transition-[border-color] duration-160 placeholder:text-text-faint focus:border-ring focus:outline-none disabled:opacity-60"
             maxLength={300}
             disabled={isSubmitting}
           />
 
-          <div className="rounded-xs border border-gray-200 bg-white p-4">
+          <div className="rounded-sm border border-border bg-surface-1 p-3.5">
             <label
               className={cn(
-                "inline-flex cursor-pointer items-center gap-2 rounded-xs border border-gray-200 bg-gray-100 px-4 py-2 text-sm text-gray-900 transition-colors hover:bg-gray-200",
+                "inline-flex cursor-pointer items-center gap-2 rounded-sm border border-border bg-surface-2 px-3 py-2 text-sm text-text-muted transition-colors hover:bg-surface-3",
                 isSubmitting && "pointer-events-none opacity-60",
               )}
             >
-              <FaImage className="text-lg text-blue-600" />
+              <FaImage className="text-base text-text-subtle" />
               上传图片
               <input
                 type="file"
@@ -189,17 +165,17 @@ const SubmitPage = () => {
               />
             </label>
             {imagePreview && (
-              <div className="relative mt-4 inline-block h-[300px] w-full max-w-[500px] overflow-hidden">
+              <div className="relative mt-3 inline-block h-[260px] w-full max-w-[480px] overflow-hidden">
                 <img
                   src={imagePreview}
                   alt="图片预览"
-                  className="size-full rounded-xs object-contain bg-gray-100"
+                  className="size-full rounded-sm border border-border object-contain bg-surface-2"
                 />
                 <Button
                   type="button"
                   variant="ghost"
                   size="icon"
-                  className="absolute top-2 right-2 size-6 rounded-full bg-black/80 text-white hover:bg-black hover:text-white"
+                  className="absolute top-2 right-2 size-7 rounded-sm bg-foreground/80 text-surface-1 hover:bg-foreground hover:text-surface-1"
                   aria-label="移除图片"
                   onClick={handleRemoveImage}
                   disabled={isSubmitting}
@@ -211,28 +187,28 @@ const SubmitPage = () => {
           </div>
 
           <textarea
-            placeholder="文本内容（可选）"
+            placeholder="正文（可选）"
             value={body}
             onChange={(event) => setBody(event.target.value)}
-            className="min-h-[200px] w-full resize-y rounded-xs border border-gray-200 bg-white p-3 text-sm text-gray-900 transition-[border-color] duration-200 placeholder:text-gray-500 focus:border-blue-600 focus:outline-none disabled:opacity-60"
+            className="min-h-[180px] w-full resize-y rounded-sm border border-border bg-surface-1 px-3.5 py-3 text-sm text-text transition-[border-color] duration-160 placeholder:text-text-faint focus:border-ring focus:outline-none disabled:opacity-60"
             disabled={isSubmitting}
           />
           {error && (
-            <div className="text-sm leading-snug text-orange-700">{error}</div>
+            <div className="text-sm leading-snug text-danger">{error}</div>
           )}
-          <div className="mt-5 flex justify-start gap-2.5">
+          <div className="mt-2 flex justify-end gap-2">
             <Button
               type="button"
               onClick={() => navigate(`/r/${subreddit.name}`)}
-              variant="secondary"
-              className="rounded-xs font-semibold"
+              variant="outline"
+              className="rounded-sm font-semibold"
               disabled={isSubmitting}
             >
               取消
             </Button>
             <Button
               type="submit"
-              className="rounded-xs font-semibold"
+              className="rounded-sm bg-primary font-semibold text-primary-foreground hover:bg-accent-hover"
               disabled={isSubmitting || !title.trim()}
             >
               {isSubmitting ? "发布中..." : "发布"}

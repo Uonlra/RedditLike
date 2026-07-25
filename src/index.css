@@ -1,53 +1,48 @@
+/* Hallmark · genre: modern-minimal · tone: austere · theme: custom-light
+ * design-system: design.md · designed-as-app · surface: light
+ */
 @import "tailwindcss";
 @import "tw-animate-css";
 @import "shadcn/tailwind.css";
 @import "@fontsource-variable/inter";
 
-/*
- * 暗色开关：data-theme="dark"（与 docs/07-learning-plan/theme-alignment-checklist.md 一致）
- * 当前产品默认即暗色，:root 已是暗色 token；dark: 变体在 html 带 data-theme="dark" 时生效。
- */
 @custom-variant dark (&:where([data-theme=dark], [data-theme=dark] *));
 
 /* -------------------------------------------------------------------------- */
-/* 1) 产品设计 token（唯一字面量来源）                                           */
+/* 1) Product tokens — light austere (design.md)                               */
 /* -------------------------------------------------------------------------- */
 @theme {
-  --color-canvas: #010102;
-  --color-surface-1: #0f1011;
-  --color-surface-2: #141516;
-  --color-surface-3: #18191a;
-  --color-border: #23252a;
-  --color-border-strong: #34343a;
+  --color-canvas: #f3f3f0;
+  --color-surface-1: #fafaf8;
+  --color-surface-2: #f3f3f0;
+  --color-surface-3: #ebebe6;
+  --color-border: #e4e4e0;
+  --color-border-strong: #cfcfc8;
 
-  --color-text: #f7f8f8;
-  --color-text-muted: #d0d6e0;
-  --color-text-subtle: #8a8f98;
-  --color-text-faint: #62666d;
+  --color-text: #1c1c1a;
+  --color-text-muted: #3d3d38;
+  --color-text-subtle: #6b6b66;
+  --color-text-faint: #8a8a84;
 
-  /* 品牌紫（产品 accent，≠ shadcn 的 --accent 悬停面） */
-  --color-accent: #5e6ad2;
-  --color-accent-hover: #828fff;
-  --color-accent-soft: rgba(94, 106, 210, 0.14);
+  --color-accent: #2a3f66;
+  --color-accent-hover: #1f3050;
+  --color-accent-soft: color-mix(in oklab, #2a3f66 12%, transparent);
 
-  --color-upvote: #d9825f;
-  --color-downvote: #7895e8;
-  --color-success: #34a853;
-  --color-warning: #c99a43;
-  --color-danger: #df6b6b;
+  --color-upvote: #b56a3a;
+  --color-downvote: #4a6fa5;
+  --color-success: #2f6b45;
+  --color-warning: #9a7428;
+  --color-danger: #a33b32;
 
-  --radius-xs: 4px;
-  --radius-sm: 6px;
-  --radius-md: 8px;
+  --radius-xs: 2px;
+  --radius-sm: 4px;
+  --radius-md: 6px;
 
   --font-sans: "Inter Variable", Inter, ui-sans-serif, system-ui, -apple-system,
     BlinkMacSystemFont, "Segoe UI", sans-serif;
   --font-mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
 }
 
-/* -------------------------------------------------------------------------- */
-/* 2) :root：间距别名 + 元素底 + shadcn 语义变量（全部指向产品色）                 */
-/* -------------------------------------------------------------------------- */
 :root {
   --space-1: 4px;
   --space-2: 8px;
@@ -55,57 +50,63 @@
   --space-4: 16px;
   --space-5: 24px;
   --space-6: 32px;
+  --space-7: 48px;
+
+  --nav-height: 52px;
+  --feed-max: 720px;
+  --page-max: 1080px;
 
   --sans: var(--font-sans);
   --mono: var(--font-mono);
 
-  /* 旧语义别名（自定义 CSS 用） */
-  --text: #d0d6e0;
-  --text-h: #f7f8f8;
-  --bg: #010102;
-  --accent-bg: rgba(94, 106, 210, 0.14);
-  --accent-border: #5e6ad2;
-  --code-bg: #141516;
-  --social-bg: #0f1011;
+  --text: #3d3d38;
+  --text-h: #1c1c1a;
+  --bg: #f3f3f0;
+  --accent-bg: color-mix(in oklab, #2a3f66 12%, transparent);
+  --accent-border: #2a3f66;
+  --code-bg: #ebebe6;
+  --social-bg: #fafaf8;
 
-  /* —— shadcn 语义变量 → 产品 token（禁止再写一套浅色 oklch） —— */
-  --background: #010102;
-  --foreground: #f7f8f8;
-  --card: #0f1011;
-  --card-foreground: #f7f8f8;
-  --popover: #141516;
-  --popover-foreground: #f7f8f8;
-  --primary: #5e6ad2;
-  --primary-foreground: #ffffff;
-  --secondary: #18191a;
-  --secondary-foreground: #f7f8f8;
-  --muted: #141516;
-  --muted-foreground: #8a8f98;
-  /* shadcn accent = 悬停浅底，不是品牌紫 */
-  --accent: #18191a;
-  --accent-foreground: #f7f8f8;
-  --destructive: #df6b6b;
-  --border: #23252a;
-  --input: #34343a;
-  --ring: #5e6ad2;
-  --chart-1: #5e6ad2;
-  --chart-2: #d9825f;
-  --chart-3: #7895e8;
-  --chart-4: #34a853;
-  --chart-5: #8a8f98;
-  --radius: 8px;
-  --sidebar: #0f1011;
-  --sidebar-foreground: #f7f8f8;
-  --sidebar-primary: #5e6ad2;
-  --sidebar-primary-foreground: #ffffff;
-  --sidebar-accent: #18191a;
-  --sidebar-accent-foreground: #f7f8f8;
-  --sidebar-border: #23252a;
-  --sidebar-ring: #5e6ad2;
+  --background: #f3f3f0;
+  --foreground: #1c1c1a;
+  --card: #fafaf8;
+  --card-foreground: #1c1c1a;
+  --popover: #fafaf8;
+  --popover-foreground: #1c1c1a;
+  --primary: #2a3f66;
+  --primary-foreground: #fafaf8;
+  --secondary: #ebebe6;
+  --secondary-foreground: #1c1c1a;
+  --muted: #f3f3f0;
+  --muted-foreground: #6b6b66;
+  --accent: #ebebe6;
+  --accent-foreground: #1c1c1a;
+  --destructive: #a33b32;
+  --border: #e4e4e0;
+  --input: #cfcfc8;
+  --ring: #2a3f66;
+  --chart-1: #2a3f66;
+  --chart-2: #b56a3a;
+  --chart-3: #4a6fa5;
+  --chart-4: #2f6b45;
+  --chart-5: #6b6b66;
+  --radius: 6px;
+  --sidebar: #fafaf8;
+  --sidebar-foreground: #1c1c1a;
+  --sidebar-primary: #2a3f66;
+  --sidebar-primary-foreground: #fafaf8;
+  --sidebar-accent: #ebebe6;
+  --sidebar-accent-foreground: #1c1c1a;
+  --sidebar-border: #e4e4e0;
+  --sidebar-ring: #2a3f66;
 
-  color: #d0d6e0;
-  background: #010102;
-  color-scheme: dark;
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --dur-short: 160ms;
+  --dur-medium: 220ms;
+
+  color: #3d3d38;
+  background: #f3f3f0;
+  color-scheme: light;
   font: 14px/1.5 var(--font-sans);
   letter-spacing: 0;
   font-synthesis: none;
@@ -114,124 +115,153 @@
   -moz-osx-font-smoothing: grayscale;
 }
 
-/* data-theme="dark" 与 :root 同套（显式标记时保持一致） */
 [data-theme="dark"] {
-  color-scheme: dark;
+  color-scheme: light;
 }
 
-/* -------------------------------------------------------------------------- */
-/* 3) 组件基座（迁移期；Day 9+ 逐步被 shadcn 替换）                               */
-/* -------------------------------------------------------------------------- */
 @layer components {
   .card {
-    @apply rounded-xs border border-border bg-card text-card-foreground
+    @apply rounded-sm border border-border bg-card text-card-foreground
       hover:border-border-strong;
   }
 
   .btn-primary {
-    @apply rounded-full bg-primary px-4 py-2 text-sm font-semibold
-      text-primary-foreground hover:bg-primary/90 disabled:opacity-50;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 36px;
+    border: 1px solid transparent;
+    border-radius: var(--radius-sm);
+    padding: var(--space-2) var(--space-4);
+    background-color: #2a3f66;
+    color: #fafaf8;
+    font-size: 0.875rem;
+    font-weight: 600;
+    line-height: 1.25;
+    text-decoration: none;
+    cursor: pointer;
+  }
+
+  .btn-primary:hover {
+    background-color: #1f3050;
+    color: #fafaf8;
+  }
+
+  .btn-primary:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
   }
 
   .input {
-    @apply rounded-xs border border-input bg-card px-3 py-2 text-sm text-foreground
+    @apply rounded-sm border border-input bg-card px-3 py-2 text-sm text-foreground
       placeholder:text-muted-foreground focus:border-ring focus:outline-none;
+  }
+
+  .page-shell {
+    @apply mx-auto w-full max-w-[var(--page-max)] px-4 pb-8;
+    padding-top: calc(var(--nav-height) + 16px);
+  }
+
+  .feed-column {
+    @apply mx-auto flex w-full max-w-[var(--feed-max)] flex-col gap-3;
+  }
+
+  .surface {
+    @apply rounded-sm border border-border bg-card;
   }
 }
 
-/* -------------------------------------------------------------------------- */
-/* 4) 全局元素（裸 button 不作用于 shadcn [data-slot=button]）                    */
-/* -------------------------------------------------------------------------- */
-* {
-  box-sizing: border-box;
-}
-
-html {
-  min-height: 100%;
-  background: var(--background);
-}
-
-body {
-  min-width: 320px;
-  min-height: 100svh;
-  margin: 0;
-  background:
-    linear-gradient(180deg, rgba(94, 106, 210, 0.06), transparent 240px),
-    var(--background);
-}
-
-button,
-input,
-textarea,
-select {
-  font: inherit;
-  letter-spacing: 0;
-}
-
-/* 仅裸 <button>；shadcn Button 带 data-slot="button"，避免双重皮肤 */
-button:not([data-slot="button"]) {
+/* 未分层规则会压过 @layer utilities；基础元素样式必须放进 base */
 @layer base {
-  min-height: 40px;
-  border: 1px solid var(--input);
-  border-radius: var(--radius-md);
-  padding: var(--space-2) var(--space-4);
-  color: var(--foreground);
-  background: var(--secondary);
-  cursor: pointer;
-  transition:
-    background-color 160ms ease,
-    border-color 160ms ease,
-    color 160ms ease;
+  * {
+    box-sizing: border-box;
+  }
+
+  html {
+    min-height: 100%;
+    overflow-x: clip;
+    background: var(--background);
+  }
+
+  body {
+    min-width: 320px;
+    min-height: 100svh;
+    margin: 0;
+    background: var(--background);
+  }
+
+  button,
+  input,
+  textarea,
+  select {
+    font: inherit;
+    letter-spacing: 0;
+  }
+
+  button:not([data-slot="button"]) {
+    min-height: 36px;
+    border: 1px solid var(--input);
+    border-radius: var(--radius-sm);
+    padding: var(--space-2) var(--space-4);
+    color: var(--foreground);
+    background: var(--card);
+    cursor: pointer;
+    transition:
+      background-color var(--dur-short) var(--ease-out),
+      border-color var(--dur-short) var(--ease-out),
+      color var(--dur-short) var(--ease-out);
+  }
+
+  button:not([data-slot="button"]):hover {
+    border-color: var(--border-strong);
+    background: var(--muted);
+  }
+
+  button:not([data-slot="button"]):disabled {
+    cursor: not-allowed;
+    opacity: 0.5;
+  }
+
+  button:focus-visible,
+  a:focus-visible {
+    outline: 2px solid var(--ring);
+    outline-offset: 2px;
+  }
+
+  a {
+    color: inherit;
+    text-decoration: none;
+  }
+
+  p {
+    margin: 0;
+  }
+
+  code {
+    display: inline-flex;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-xs);
+    padding: 2px var(--space-2);
+    color: var(--foreground);
+    background: var(--secondary);
+    font-family: var(--mono);
+    font-size: 13px;
+  }
+
+  #root,
+  main {
+    min-height: 100svh;
+  }
+
+  main {
+    color: var(--text);
+  }
+
+  .cl-rootBox {
+    color: var(--foreground);
+  }
 }
 
-button:not([data-slot="button"]):hover {
-  border-color: var(--primary);
-  background: var(--muted);
-}
-
-}
-button:focus-visible,
-a:focus-visible {
-  outline: 2px solid var(--ring);
-  outline-offset: 2px;
-}
-
-a {
-  color: #828fff;
-}
-
-p {
-  margin: 0;
-  color: #8a8f98;
-}
-
-code {
-  display: inline-flex;
-  border: 1px solid #23252a;
-  border-radius: 4px;
-  padding: 2px var(--space-2);
-  color: #f7f8f8;
-  background: #141516;
-  font-family: var(--mono);
-  font-size: 13px;
-}
-
-#root,
-main {
-  min-height: 100svh;
-}
-
-main {
-  color: #d0d6e0;
-}
-
-.cl-rootBox {
-  color: #f7f8f8;
-}
-
-/* -------------------------------------------------------------------------- */
-/* 5) shadcn ↔ Tailwind 工具类桥接                                              */
-/* -------------------------------------------------------------------------- */
 @theme inline {
   --font-heading: var(--font-sans);
   --font-sans: "Inter Variable", Inter, ui-sans-serif, system-ui, sans-serif;
@@ -248,7 +278,6 @@ main {
   --color-secondary-foreground: var(--secondary-foreground);
   --color-muted: var(--muted);
   --color-muted-foreground: var(--muted-foreground);
-  /* shadcn 工具类 bg-accent = 悬停面（surface-3），不是品牌紫 */
   --color-accent: var(--accent);
   --color-accent-foreground: var(--accent-foreground);
   --color-destructive: var(--destructive);
@@ -278,38 +307,27 @@ main {
   --radius-4xl: calc(var(--radius) * 2.5);
 }
 
-/*
- * 6) 产品色夺回：@theme inline 会占用 --color-border / --color-accent 等名。
- *    品牌紫、surface、投票色等必须在此之后再次声明，组件里的 bg-accent（品牌）
- *    若被 shadcn 悬停面占用，请改用 bg-primary；产品专用名如下保留。
- */
+/* Reclaim product utilities after shadcn bridge */
 @theme {
-  --color-canvas: #010102;
-  --color-surface-1: #0f1011;
-  --color-surface-2: #141516;
-  --color-surface-3: #18191a;
-  /* 与 --border 同值，保证 border-border 仍是产品深边框 */
-  --color-border: #23252a;
-  --color-border-strong: #34343a;
-  --color-text: #f7f8f8;
-  --color-text-muted: #d0d6e0;
-  --color-text-subtle: #8a8f98;
-  --color-text-faint: #62666d;
-  /*
-   * 夺回品牌紫到 --color-accent：
-   * 现有业务 class（text-accent / border-accent）依赖此名。
-   * shadcn 悬停面请用 bg-muted / bg-secondary，不要用 bg-accent。
-   * Button 主色用 bg-primary（:root --primary 已是品牌紫）。
-   */
-  --color-accent: #5e6ad2;
-  --color-accent-hover: #828fff;
-  --color-accent-soft: rgba(94, 106, 210, 0.14);
-  --color-upvote: #d9825f;
-  --color-downvote: #7895e8;
-  --color-success: #34a853;
-  --color-warning: #c99a43;
-  --color-danger: #df6b6b;
-  --radius-xs: 4px;
+  --color-canvas: #f3f3f0;
+  --color-surface-1: #fafaf8;
+  --color-surface-2: #f3f3f0;
+  --color-surface-3: #ebebe6;
+  --color-border: #e4e4e0;
+  --color-border-strong: #cfcfc8;
+  --color-text: #1c1c1a;
+  --color-text-muted: #3d3d38;
+  --color-text-subtle: #6b6b66;
+  --color-text-faint: #8a8a84;
+  --color-accent: #2a3f66;
+  --color-accent-hover: #1f3050;
+  --color-accent-soft: color-mix(in oklab, #2a3f66 12%, transparent);
+  --color-upvote: #b56a3a;
+  --color-downvote: #4a6fa5;
+  --color-success: #2f6b45;
+  --color-warning: #9a7428;
+  --color-danger: #a33b32;
+  --radius-xs: 2px;
 }
 
 @layer base {
@@ -321,5 +339,41 @@ main {
   }
   html {
     @apply font-sans;
+  }
+}
+
+/* 发帖等主 CTA：未分层，确保压过 a 继承色与工具类冲突 */
+a.btn-primary,
+button.btn-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 36px;
+  width: 100%;
+  border: 1px solid transparent;
+  border-radius: 4px;
+  padding: 8px 16px;
+  background-color: #2a3f66 !important;
+  color: #fafaf8 !important;
+  font-size: 0.875rem;
+  font-weight: 600;
+  line-height: 1.25;
+  text-decoration: none !important;
+  cursor: pointer;
+}
+
+a.btn-primary:hover,
+button.btn-primary:hover {
+  background-color: #1f3050 !important;
+  color: #fafaf8 !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 150ms !important;
   }
 }
