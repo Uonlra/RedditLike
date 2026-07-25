@@ -3,24 +3,6 @@ import { FaPlus } from "react-icons/fa";
 import { Link, useLocation } from "react-router-dom";
 import CreateCommunityModal from "./CreateCommunityModal";
 
-/**
- * CreateDropdown — Navbar「+」按钮下的创建菜单。
- *
- * ── 知识点：fixed overlay 拦截点击 ──
- *   fixed inset-0 = 铺满视口的透明层，z-index 高于页面、低于菜单。
- *   点空白处 → onClick={onClose} 关闭菜单（点击外部关闭模式）。
- *   文档：https://tailwindcss.com/docs/position#fixed-positioning
- *         https://tailwindcss.com/docs/top-right-bottom-left#pinning-to-all-sides
- *
- * ── 知识点：absolute top-full right-0 ──
- *   菜单相对父级 .dropdown-container(position:relative，仍在 Navbar.css) 定位。
- *   top-full = top:100% 贴在触发按钮下方；right-0 右对齐。
- *   阶段四会用 shadcn DropdownMenu 替换整套 overlay+absolute。
- *
- * ── 知识点：Link 与 button 共用同一套选项样式 ──
- *   「发帖」是路由跳转用 Link；「社区」是打开弹窗用 button。
- *   同一串 className 保证视觉一致；Link 额外 no-underline 覆盖默认链接样式。
- */
 
 interface CreateDropdownProps {
   isOpen: boolean;

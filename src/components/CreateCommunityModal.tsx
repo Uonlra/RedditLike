@@ -3,32 +3,6 @@ import { useMutation } from "convex/react";
 import { api } from "../../convex/_generated/api";
 import { Button } from "./ui/button";
 
-/**
- * CreateCommunityModal — 创建社区弹窗。
- *
- * ── 知识点：fixed 居中弹层 ──
- *   遮罩：fixed inset-0 bg-black/50
- *   面板：fixed top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2
- *   即 top:50% + left:50% + transform:translate(-50%,-50%) 经典居中。
- *   文档：https://tailwindcss.com/docs/translate
- *
- * ── 知识点：任意透明度 bg-black/50 ──
- *   /50 = 50% alpha。v4 用 color-mix 实现，替代 rgba(0,0,0,0.5)。
- *   文档：https://tailwindcss.com/docs/background-color#changing-the-opacity
- *
- * ── 知识点：输入框前缀 r/ ──
- *   外层 relative，前缀 absolute left-3，input 用 pl-7 给前缀留空。
- *   比旧 CSS top:35px 硬编码更稳（不依赖 label 高度）。
- *
- * ── 知识点：旧 CSS 的 form { padding } 是全局选择器 ──
- *   CreateCommunityModal.css 里 `form { padding: ... }` 会污染全站 form。
- *   迁移后改为 form 上显式 className，这是 Tailwind 迁移的附带收益。
- *
- * ── 知识点：shadcn Button 首次实战 ──
- *   取消/创建/关闭按钮复用 Button 的 variant 和 size，业务层只保留必要尺寸微调。
- *   阶段四会用 shadcn Dialog 替换本组件（Esc/焦点陷阱/ARIA 内置）。
- */
-
 interface CreateCommunityModalProps {
   isOpen: boolean;
   onClose: () => void;

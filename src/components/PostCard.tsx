@@ -8,33 +8,9 @@ import { api } from "../../convex/_generated/api";
 import type { Doc, Id } from "../../convex/_generated/dataModel";
 import { cn } from "../lib/utils";
 import Comment from "./Comments";
+import UserAvatar from "./UserAvatar";
 import { Button } from "./ui/button";
 
-/**
- * PostCard — 最复杂组件（投票 / 摘要布局 / 评论区）。
- *
- * ── 知识点：cn() 条件类名 ──
- *   hasUpvoted && "text-[#ff4500]" 只在真值时加入类名。
- *   cn("base", condition && "extra") 是 shadcn 标准写法。
- *   文档：https://github.com/dcastil/tailwind-merge
- *
- * ── 知识点：碎片断点 700/640 → md/sm ──
- *   max-width:700px 摘要变单栏 → 基线 grid-cols-1，md:grid-cols-[minmax(0,1fr)_auto]
- *   max-width:640px 评论按钮全宽 → 基线 w-full，sm:w-auto
- *
- * ── 知识点：aspect-video ──
- *   缩略图 16:9，替代 aspect-ratio: 16/9。
- *   文档：https://tailwindcss.com/docs/aspect-ratio
- *
- * ── 知识点：min-w-0 在 flex/grid 子项 ──
- *   防止长标题撑破横向布局（默认 min-width:auto）。
- *
- * ── 知识点：expanded 变体 ──
- *   列表态 vs 详情态用 cn 叠不同字号/边框，不必拆两个组件。
- *
- * ── 知识点：普通操作按钮迁移到 shadcn Button ──
- *   评论、删除、提交评论复用 Button；投票按钮保留原生 button，因为它们有专用选中态。
- */
 
 type EnrichedPost = Doc<"posts"> & {
   author: { username: string } | null;
@@ -182,6 +158,7 @@ const PostHeader = ({
 }: PostHeaderProps) => {
   return (
     <div className="mb-2 flex flex-wrap items-center gap-2 text-xs text-gray-500">
+      <UserAvatar username={author?.username} size="sm" />
       {author ? (
         <Link
           to={`/u/${author.username}`}

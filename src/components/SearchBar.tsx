@@ -6,36 +6,6 @@ import { useLocation, useNavigate } from "react-router-dom";
 import { api } from "../../convex/_generated/api";
 import type { Id } from "../../convex/_generated/dataModel";
 
-/**
- * SearchBar — Navbar 内搜索框 + 绝对定位结果下拉。
- *
- * ── 知识点：relative + absolute 下拉 ──
- *   父级 position: relative → 子级 absolute 以父级为定位参考。
- *   top-full = top: 100%（贴在父级底边）
- *   left-0 right-0 = 与父级同宽
- *   z-50 保证压在页面内容之上
- *   文档：https://tailwindcss.com/docs/position
- *
- * ── 知识点：focus-within ──
- *   当容器内任意子元素获得焦点时，容器自身匹配 :focus-within。
- *   用于"输入框聚焦时整块搜索栏变白+蓝边"，不必给 input 单独写 focus 样式。
- *   文档：https://tailwindcss.com/docs/hover-focus-and-other-states#focus-within
- *
- * ── 知识点：truncate ──
- *   truncate = overflow-hidden + text-ellipsis + whitespace-nowrap
- *   长标题/社区名单行省略号，避免撑破布局。
- *   文档：https://tailwindcss.com/docs/text-overflow
- *
- * ── 知识点：flex-1 + min-w-0 ──
- *   flex-1 让搜索框吃掉 Navbar 中间剩余宽度。
- *   min-w-0 防止 flex 子项被内容最小宽度撑开（默认 min-width: auto）。
- *   文档：https://tailwindcss.com/docs/min-width
- *
- * ── 知识点：为什么结果项用 onMouseDown preventDefault ──
- *   mousedown 在 blur 之前触发。若不 preventDefault，点结果时 input 先 blur
- *   → isActive=false → 下拉卸载 → click 丢失。这是交互逻辑，与 Tailwind 无关。
- */
-
 type SearchResult = {
   _id: Id<"posts"> | Id<"subreddits">;
   type: "post" | "community" | string;
