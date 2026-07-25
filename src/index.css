@@ -126,8 +126,30 @@
   }
 
   .btn-primary {
-    @apply rounded-sm bg-primary px-4 py-2 text-sm font-semibold
-      text-primary-foreground hover:bg-primary/90 disabled:opacity-50;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 36px;
+    border: 1px solid transparent;
+    border-radius: var(--radius-sm);
+    padding: var(--space-2) var(--space-4);
+    background-color: #2a3f66;
+    color: #fafaf8;
+    font-size: 0.875rem;
+    font-weight: 600;
+    line-height: 1.25;
+    text-decoration: none;
+    cursor: pointer;
+  }
+
+  .btn-primary:hover {
+    background-color: #1f3050;
+    color: #fafaf8;
+  }
+
+  .btn-primary:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
   }
 
   .input {
@@ -149,92 +171,95 @@
   }
 }
 
-* {
-  box-sizing: border-box;
-}
+/* 未分层规则会压过 @layer utilities；基础元素样式必须放进 base */
+@layer base {
+  * {
+    box-sizing: border-box;
+  }
 
-html {
-  min-height: 100%;
-  overflow-x: clip;
-  background: var(--background);
-}
+  html {
+    min-height: 100%;
+    overflow-x: clip;
+    background: var(--background);
+  }
 
-body {
-  min-width: 320px;
-  min-height: 100svh;
-  margin: 0;
-  background: var(--background);
-}
+  body {
+    min-width: 320px;
+    min-height: 100svh;
+    margin: 0;
+    background: var(--background);
+  }
 
-button,
-input,
-textarea,
-select {
-  font: inherit;
-  letter-spacing: 0;
-}
+  button,
+  input,
+  textarea,
+  select {
+    font: inherit;
+    letter-spacing: 0;
+  }
 
-button:not([data-slot="button"]) {
-  min-height: 36px;
-  border: 1px solid var(--input);
-  border-radius: var(--radius-sm);
-  padding: var(--space-2) var(--space-4);
-  color: var(--foreground);
-  background: var(--card);
-  cursor: pointer;
-  transition:
-    background-color var(--dur-short) var(--ease-out),
-    border-color var(--dur-short) var(--ease-out),
-    color var(--dur-short) var(--ease-out);
-}
+  button:not([data-slot="button"]) {
+    min-height: 36px;
+    border: 1px solid var(--input);
+    border-radius: var(--radius-sm);
+    padding: var(--space-2) var(--space-4);
+    color: var(--foreground);
+    background: var(--card);
+    cursor: pointer;
+    transition:
+      background-color var(--dur-short) var(--ease-out),
+      border-color var(--dur-short) var(--ease-out),
+      color var(--dur-short) var(--ease-out);
+  }
 
-button:not([data-slot="button"]):hover {
-  border-color: var(--border-strong);
-  background: var(--muted);
-}
+  button:not([data-slot="button"]):hover {
+    border-color: var(--border-strong);
+    background: var(--muted);
+  }
 
-button:not([data-slot="button"]):disabled {
-  cursor: not-allowed;
-  opacity: 0.5;
-}
+  button:not([data-slot="button"]):disabled {
+    cursor: not-allowed;
+    opacity: 0.5;
+  }
 
-button:focus-visible,
-a:focus-visible {
-  outline: 2px solid var(--ring);
-  outline-offset: 2px;
-}
+  button:focus-visible,
+  a:focus-visible {
+    outline: 2px solid var(--ring);
+    outline-offset: 2px;
+  }
 
-a {
-  color: var(--primary);
-}
+  a {
+    color: inherit;
+    text-decoration: none;
+  }
 
-p {
-  margin: 0;
-  color: var(--muted-foreground);
-}
+  p {
+    margin: 0;
+  }
 
-code {
-  display: inline-flex;
-  border: 1px solid var(--border);
-  border-radius: var(--radius-xs);
-  padding: 2px var(--space-2);
-  color: var(--foreground);
-  background: var(--secondary);
-  font-family: var(--mono);
-  font-size: 13px;
-}
+  code {
+    display: inline-flex;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-xs);
+    padding: 2px var(--space-2);
+    color: var(--foreground);
+    background: var(--secondary);
+    font-family: var(--mono);
+    font-size: 13px;
+  }
 
-#root,
-main {
-  min-height: 100svh;
-}
+  #root,
+  main {
+    min-height: 100svh;
+  }
 
-main {
-  color: var(--text);
-}
+  main {
+    color: var(--text);
+  }
 
-.cl-rootBox {
-  color: var(--foreground);
+  .cl-rootBox {
+    color: var(--foreground);
+  }
 }
 
 @theme inline {
@@ -315,6 +340,32 @@ main {
   html {
     @apply font-sans;
   }
+}
+
+/* 发帖等主 CTA：未分层，确保压过 a 继承色与工具类冲突 */
+a.btn-primary,
+button.btn-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 36px;
+  width: 100%;
+  border: 1px solid transparent;
+  border-radius: 4px;
+  padding: 8px 16px;
+  background-color: #2a3f66 !important;
+  color: #fafaf8 !important;
+  font-size: 0.875rem;
+  font-weight: 600;
+  line-height: 1.25;
+  text-decoration: none !important;
+  cursor: pointer;
+}
+
+a.btn-primary:hover,
+button.btn-primary:hover {
+  background-color: #1f3050 !important;
+  color: #fafaf8 !important;
 }
 
 @media (prefers-reduced-motion: reduce) {

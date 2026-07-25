@@ -2,6 +2,7 @@ import { usePaginatedQuery, useQuery } from "convex/react";
 import { Link, useParams } from "react-router-dom";
 import { api } from "../../convex/_generated/api";
 import PostCard from "../components/PostCard";
+import { Button } from "../components/ui/button";
 
 const formatCreatedDate = (timestamp: number) => {
   return new Intl.DateTimeFormat("zh-CN", {
@@ -133,12 +134,12 @@ const SubredditPage = () => {
             </div>
           </dl>
           <div className="px-4 pb-4">
-            <Link
-              className="flex min-h-9 items-center justify-center rounded-sm bg-primary px-4 py-2 text-sm font-semibold text-primary-foreground no-underline hover:bg-accent-hover"
-              to={`/r/${subreddit.name}/submit`}
+            <Button
+              asChild
+              className="h-9 w-full rounded-sm bg-[#2a3f66] text-sm font-semibold text-[#fafaf8] shadow-none hover:bg-[#1f3050] hover:text-[#fafaf8]"
             >
-              发帖
-            </Link>
+              <Link to={`/r/${subreddit.name}/submit`}>发帖</Link>
+            </Button>
           </div>
         </aside>
       </div>
