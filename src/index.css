@@ -62,16 +62,16 @@
   /* 旧语义别名（自定义 CSS 用） */
   --text: #d0d6e0;
   --text-h: #f7f8f8;
-  --bg: #010102;
+  --bg: #fafafa;
   --accent-bg: rgba(94, 106, 210, 0.14);
   --accent-border: #5e6ad2;
-  --code-bg: #141516;
-  --social-bg: #0f1011;
+  --code-bg: #caccba;
+  --social-bg: #f3f3f3;
 
   /* —— shadcn 语义变量 → 产品 token（禁止再写一套浅色 oklch） —— */
-  --background: #010102;
+  --background: #fafafd;
   --foreground: #f7f8f8;
-  --card: #0f1011;
+  --card: #c8c9ca;
   --card-foreground: #f7f8f8;
   --popover: #141516;
   --popover-foreground: #f7f8f8;
@@ -137,6 +137,113 @@
     @apply rounded-xs border border-input bg-card px-3 py-2 text-sm text-foreground
       placeholder:text-muted-foreground focus:border-ring focus:outline-none;
   }
+}
+
+/*
+ * 浅色业务表面（不放 @layer components）：
+ * components 层优先级低于 Tailwind utilities，会被 shadcn 的 bg-popover 盖掉。
+ * 写成 unlayered，才能稳定覆盖 Dialog / Dropdown 默认暗色 token。
+ */
+.light-surface {
+  border: 1px solid #e5e7eb !important;
+  background-color: #ffffff !important;
+  color: #111827 !important;
+  box-shadow:
+    0 4px 6px -1px rgb(0 0 0 / 0.1),
+    0 2px 4px -2px rgb(0 0 0 / 0.1) !important;
+  --tw-ring-shadow: 0 0 #0000 !important;
+  --tw-ring-color: transparent !important;
+}
+
+.light-surface-muted {
+  color: #6b7280 !important;
+}
+
+.light-surface-item {
+  color: #111827 !important;
+}
+
+.light-surface-item:focus,
+.light-surface-item[data-highlighted] {
+  background-color: #f3f4f6 !important;
+  color: #111827 !important;
+}
+
+.light-surface-item:focus *,
+.light-surface-item[data-highlighted] * {
+  color: inherit;
+}
+
+.light-surface-item:focus .menu-item-desc,
+.light-surface-item[data-highlighted] .menu-item-desc,
+.light-surface-item:focus svg,
+.light-surface-item[data-highlighted] svg {
+  color: #6b7280 !important;
+}
+
+.light-surface-input {
+  border-color: #e5e7eb !important;
+  background-color: #ffffff !important;
+  color: #111827 !important;
+  box-shadow: none !important;
+}
+
+.light-surface-input::placeholder {
+  color: #6b7280 !important;
+}
+
+.light-surface-input:focus-visible {
+  border-color: #2563eb !important;
+  --tw-ring-color: rgb(37 99 235 / 0.2) !important;
+}
+
+.light-surface-input:disabled {
+  background-color: #f3f4f6 !important;
+}
+
+.light-surface-btn-secondary {
+  border-color: #d1d5db !important;
+  background-color: #ffffff !important;
+  color: #111827 !important;
+}
+
+.light-surface-btn-secondary:hover {
+  background-color: #f3f4f6 !important;
+  color: #111827 !important;
+}
+
+.light-surface-btn-primary {
+  border-color: #2563eb !important;
+  background-color: #2563eb !important;
+  color: #ffffff !important;
+}
+
+.light-surface-btn-primary:hover {
+  border-color: #1d4ed8 !important;
+  background-color: #1d4ed8 !important;
+  color: #ffffff !important;
+}
+
+.light-surface-btn-danger {
+  border-color: #dc2626 !important;
+  background-color: #dc2626 !important;
+  color: #ffffff !important;
+}
+
+.light-surface-btn-danger:hover {
+  border-color: #b91c1c !important;
+  background-color: #b91c1c !important;
+  color: #ffffff !important;
+}
+
+.light-surface-close {
+  background-color: #ffffff !important;
+  color: #6b7280 !important;
+}
+
+.light-surface-close:hover {
+  background-color: #f3f4f6 !important;
+  color: #374151 !important;
 }
 
 /* -------------------------------------------------------------------------- */
