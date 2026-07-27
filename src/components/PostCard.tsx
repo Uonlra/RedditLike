@@ -1,5 +1,5 @@
 import { useMutation, useQuery } from "convex/react";
-import { useState } from "react";
+import { lazy, Suspense, useState } from "react";
 import type { FormEvent } from "react";
 import { FaRegCommentAlt, FaTrash } from "react-icons/fa";
 import { TbArrowBigDown, TbArrowBigUp } from "react-icons/tb";
@@ -22,6 +22,9 @@ import {
   AlertDialogTrigger,
 } from "./ui/alert-dialog";
 import { Button } from "./ui/button";
+
+/** 懒加载迷你图，避免 echarts 进入 Feed 首屏主包 */
+const VoteMiniChart = lazy(() => import("./charts/VoteMiniChart"));
 
 
 type EnrichedPost = Doc<"posts"> & {
@@ -105,9 +108,9 @@ const VoteButtons = ({
   const downvotes = voteCounts?.downvotes ?? 0;
   const total = voteCounts?.total ?? 0;
 
-  return (
+    return (
     <div
-      className="flex min-w-[44px] flex-col items-center gap-0.5 bg-[#f6f7f8] px-1.5 py-2.5"
+      className="flex min-w-[52px] flex-col items-center gap-0.5 bg-[#f6f7f8] px-1.5 py-2.5"
       aria-label="帖子投票控件"
     >
       <span
@@ -158,6 +161,14 @@ const VoteButtons = ({
       >
         <TbArrowBigDown aria-hidden="true" />
       </button>
+
+      {/* Day 18：迷你投票比例图（反对按钮下方；Suspense 配合 lazy） */}
+      <Suspense fallback={null}>
+        <VoteMiniChart
+          voteCounts={voteCounts}
+          className="mt-1 w-full max-w-[44px] px-0.5"
+        />
+      </Suspense>
     </div>
   );
 };

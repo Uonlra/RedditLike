@@ -1,6 +1,5 @@
 /**
- * Day 16 — ECharts 按需导入入口。
- *
+ * ECharts 按需导入入口
  * 业务侧：
  *   import { echarts, type AppEChartsOption } from "@/lib/echarts"
  * 禁止：

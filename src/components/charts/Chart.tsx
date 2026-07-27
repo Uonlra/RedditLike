@@ -6,33 +6,69 @@ import {
 } from "../../lib/echarts";
 import { cn } from "../../lib/utils";
 
-interface ChartProps {
+export interface ChartProps {
   option: AppEChartsOption;
   height?: number | string;
   className?: string;
-  /** 为 true 时用 setOption 全量替换，避免系列残留 */
+  /** true：全量替换 option，避免旧 series 残留 */
   notMerge?: boolean;
+  /** 显示 ECharts 内置 loading 遮罩 */
+  loading?: boolean;
+  /**
+   * 图表事件，如 { click: (p) => ... }
+   * 见 https://echarts.apache.org/zh/api.html#echartsInstance.on
+   */
+  onEvents?: Record<string, (params: unknown) => void>;
+  /** 无有效 series 数据时的占位文案；不传则始终渲染画布 */
+  emptyText?: string;
 }
 
+const hasSeriesData = (option: AppEChartsOption): boolean => {
+  const series = option.series;
+  if (series == null) return false;
+  const list = Array.isArray(series) ? series : [series];
+  if (list.length === 0) return false;
+  return list.some((item) => {
+    if (!item || typeof item !== "object") return false;
+    const data = "data" in item ? item.data : undefined;
+    return Array.isArray(data) ? data.length > 0 : data != null;
+  });
+};
+
 /**
- * 通用 ECharts 容器（直接 echarts.init，不依赖 echarts-for-react）。
+ * Day 17 — 通用 ECharts 容器。
+ *
+ * 生命周期：mount → init + setOption → resize 监听
+ *           option/loading/onEvents 变化 → 更新
+ *           unmount → off 事件 + dispose
+ *
+ * 业务只构造 option，不要在 Demo 里直接 echarts.init。
  */
 const Chart = ({
   option,
   height = 320,
   className,
   notMerge = true,
+  loading = false,
+  onEvents,
+  emptyText,
 }: ChartProps) => {
   const containerRef = useRef<HTMLDivElement>(null);
   const chartRef = useRef<EChartsInstance | null>(null);
   const optionRef = useRef(option);
   const notMergeRef = useRef(notMerge);
+  const onEventsRef = useRef(onEvents);
   const [initError, setInitError] = useState<string | null>(null);
 
   optionRef.current = option;
   notMergeRef.current = notMerge;
+  onEventsRef.current = onEvents;
+
+  const isEmpty = emptyText != null && !hasSeriesData(option);
 
   useEffect(() => {
+    if (isEmpty) return;
+
     const el = containerRef.current;
     if (!el) return;
 
@@ -58,6 +94,15 @@ const Chart = ({
     chartRef.current = chart;
     setInitError(null);
 
+    const bound: Array<[string, (params: unknown) => void]> = [];
+    const events = onEventsRef.current;
+    if (events) {
+      for (const [eventName, handler] of Object.entries(events)) {
+        chart.on(eventName, handler);
+        bound.push([eventName, handler]);
+      }
+    }
+
     const onResize = () => {
       chart.resize();
     };
@@ -79,17 +124,73 @@ const Chart = ({
       window.cancelAnimationFrame(rafId);
       window.removeEventListener("resize", onResize);
       observer?.disconnect();
+      for (const [eventName, handler] of bound) {
+        chart.off(eventName, handler);
+      }
       chart.dispose();
       chartRef.current = null;
     };
-  }, []);
+  }, [isEmpty]);
 
   useEffect(() => {
     const chart = chartRef.current;
-    if (!chart || initError) return;
+    if (!chart || initError || isEmpty) return;
     chart.setOption(option, { notMerge });
     chart.resize();
-  }, [option, notMerge, initError]);
+  }, [option, notMerge, initError, isEmpty]);
+
+  useEffect(() => {
+    const chart = chartRef.current;
+    if (!chart || initError || isEmpty) return;
+    if (loading) {
+      chart.showLoading("default", {
+        text: "加载中",
+        color: "#5e6ad2",
+        textColor: "#6b7280",
+        maskColor: "rgba(255, 255, 255, 0.7)",
+      });
+    } else {
+      chart.hideLoading();
+    }
+  }, [loading, initError, isEmpty]);
+
+  useEffect(() => {
+    const chart = chartRef.current;
+    if (!chart || initError || isEmpty) return;
+
+    const bound: Array<[string, (params: unknown) => void]> = [];
+    if (onEvents) {
+      for (const [eventName, handler] of Object.entries(onEvents)) {
+        chart.on(eventName, handler);
+        bound.push([eventName, handler]);
+      }
+    }
+
+    return () => {
+      for (const [eventName, handler] of bound) {
+        chart.off(eventName, handler);
+      }
+    };
+  }, [onEvents, initError, isEmpty]);
+
+  const boxStyle = {
+    height,
+    minHeight: typeof height === "number" ? height : undefined,
+  } as const;
+
+  if (isEmpty) {
+    return (
+      <div
+        className={cn(
+          "flex w-full items-center justify-center rounded border border-dashed border-gray-200 bg-gray-50 text-sm text-gray-500",
+          className,
+        )}
+        style={boxStyle}
+      >
+        {emptyText}
+      </div>
+    );
+  }
 
   if (initError) {
     return (
@@ -98,7 +199,7 @@ const Chart = ({
           "flex w-full items-center justify-center rounded border border-red-200 bg-red-50 p-4 text-sm text-red-700",
           className,
         )}
-        style={{ height }}
+        style={boxStyle}
       >
         {initError}
       </div>
@@ -109,10 +210,7 @@ const Chart = ({
     <div
       ref={containerRef}
       className={cn("w-full", className)}
-      style={{
-        height,
-        minHeight: typeof height === "number" ? height : undefined,
-      }}
+      style={boxStyle}
       role="img"
       aria-label="数据图表"
     />
