@@ -31,6 +31,12 @@ const Navbar = () => {
 
         <SearchBar />
 
+        <Link
+          to="/charts"
+          className="hidden shrink-0 text-sm font-medium text-gray-700 no-underline hover:text-gray-900 sm:inline"
+        >
+          图表
+        </Link>
 
         <div className="flex min-w-fit items-center gap-1">
           <Unauthenticated>
