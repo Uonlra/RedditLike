@@ -1,7 +1,14 @@
 import { usePaginatedQuery, useQuery } from "convex/react";
+import { lazy, Suspense } from "react";
 import { Link, useParams } from "react-router-dom";
 import { api } from "../../convex/_generated/api";
 import PostCard from "../components/PostCard";
+import { Skeleton } from "../components/ui/skeleton";
+
+/** Day 19：懒加载活跃度图，避免 echarts 进入社区页主包 */
+const SubredditActivityChart = lazy(
+  () => import("../components/charts/SubredditActivityChart"),
+);
 
 
 
@@ -150,6 +157,20 @@ const SubredditPage = () => {
               </dd>
             </div>
           </dl>
+
+          <Suspense
+            fallback={
+              <div className="border-t border-gray-200 px-4 py-3">
+                <div className="mb-2 text-[13px] font-semibold text-gray-900">
+                  近 30 天发帖
+                </div>
+                <Skeleton className="h-[120px] w-full rounded-xs bg-gray-100" />
+              </div>
+            }
+          >
+            <SubredditActivityChart subredditId={subreddit._id} />
+          </Suspense>
+
           <Link
             className="mx-4 mb-4 flex min-h-9 items-center justify-center rounded-full bg-blue-600 px-4 py-2 text-sm font-bold text-white no-underline hover:bg-blue-700"
             to={`/r/${subreddit.name}/submit`}
