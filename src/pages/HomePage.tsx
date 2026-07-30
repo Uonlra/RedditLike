@@ -1,9 +1,12 @@
 import PopularCommunities from "../components/PopularCommunities";
+import PopularCommunitiesRail from "../components/PopularCommunitiesRail";
 import { Feed } from "../components/Feed";
 
 /**
- * 主页：左侧热门社区 + 中间热门帖子 Feed。
- * Feed 内部 UI 保持不变；仅外层扩展为双栏。
+ * 主页：
+ * - lg+：左侧热门社区侧栏 + Feed
+ * - 移动端：顶部横向社区条 + Feed
+ * Feed 内部帖子列表 UI 不变。
  */
 const HomePage = () => {
   return (
@@ -13,7 +16,11 @@ const HomePage = () => {
           <PopularCommunities />
         </div>
       </aside>
-      <div className="min-w-0">
+
+      <div className="flex min-w-0 flex-col gap-3">
+        <div className="lg:hidden">
+          <PopularCommunitiesRail />
+        </div>
         <Feed />
       </div>
     </div>
