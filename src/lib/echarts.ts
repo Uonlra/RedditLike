@@ -13,6 +13,7 @@ import {
   PieChart,
 } from "echarts/charts";
 import {
+  CalendarComponent,
   DataZoomComponent,
   GridComponent,
   LegendComponent,
@@ -29,6 +30,7 @@ import type {
   PieSeriesOption,
 } from "echarts/charts";
 import type {
+  CalendarComponentOption,
   DataZoomComponentOption,
   GridComponentOption,
   LegendComponentOption,
@@ -48,6 +50,7 @@ echartsCore.use([
   LegendComponent,
   DataZoomComponent,
   VisualMapComponent,
+  CalendarComponent,
   CanvasRenderer,
 ]);
 
@@ -63,6 +66,7 @@ export type AppEChartsOption = ComposeOption<
   | LegendComponentOption
   | DataZoomComponentOption
   | VisualMapComponentOption
+  | CalendarComponentOption
 >;
 
 /** 命名导出，避免 default + namespace 互操作导致 .init 丢失 */

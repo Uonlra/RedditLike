@@ -1,9 +1,13 @@
 import { usePaginatedQuery, useQuery } from "convex/react";
+import { lazy, Suspense } from "react";
 import { useParams } from "react-router-dom";
 import { api } from "../../convex/_generated/api";
 import PostCard from "../components/PostCard";
+import { Skeleton } from "../components/ui/skeleton";
 
-
+const UserActivityHeatmap = lazy(
+  () => import("../components/charts/UserActivityHeatmap"),
+);
 
 const ProfilePage = () => {
   const { username } = useParams<{ username: string }>();
@@ -44,6 +48,19 @@ const ProfilePage = () => {
         </div>
       </div>
 
+      <Suspense //SUSPENSE: 这里使用 Suspense 来处理懒加载的 UserActivityHeatmap 组件，提供了一个 fallback UI，当组件还在加载时显示一个骨架屏。
+        fallback={
+          <section className="mb-6 rounded-md border border-gray-300 bg-white p-6 shadow-sm">
+            <h2 className="m-0 mb-3 text-sm font-semibold text-gray-900">
+              近一年活跃度
+            </h2>
+            <Skeleton className="h-[180px] w-full rounded-xs bg-gray-100" />
+          </section>
+        }
+      >
+        <UserActivityHeatmap username={username} />
+      </Suspense>
+
       <div className="flex flex-col gap-4">
         {posts.length === 0 ? (
           <div className="rounded-md border border-gray-300 bg-white p-6 text-center text-gray-500">
@@ -57,7 +74,7 @@ const ProfilePage = () => {
         {status === "CanLoadMore" && (
           <button
             type="button"
-            className="self-center cursor-pointer rounded-full border-0 bg-blue-600 px-4 py-2 font-bold text-white hover:bg-blue-700"
+            className="cursor-pointer self-center rounded-full border-0 bg-blue-600 px-4 py-2 font-bold text-white hover:bg-blue-700"
             onClick={() => loadMore(20)}
           >
             加载更多
