@@ -128,3 +128,55 @@ export const getPublicUser = query({
     };
   },
 });
+
+const HEATMAP_ACTIVITY_LIMIT = 2000;
+
+function toUtcDateKey(timestamp: number) {
+  return new Date(timestamp).toISOString().slice(0, 10);
+}
+
+/**
+ * 用户近一年活跃度：发帖 + 评论，按 UTC 日聚合。
+ * 返回 [[yyyy-MM-dd, count], ...]，仅含 count > 0 的天。
+ */
+export const getActivityHeatmap = query({
+  args: { username: v.string() },
+  handler: async (ctx, args) => {
+    const user = await ctx.db
+      .query("users")
+      .withIndex("by_username", (q) => q.eq("username", args.username))
+      .unique();
+
+    if (!user) return null;
+
+    const now = Date.now();
+    const rangeStart = now - 365 * 24 * 60 * 60 * 1000;
+
+    const [posts, comments] = await Promise.all([
+      ctx.db
+        .query("posts")
+        .withIndex("by_authorId", (q) => q.eq("authorId", user._id))
+        .filter((q) => q.gte(q.field("_creationTime"), rangeStart))
+        .take(HEATMAP_ACTIVITY_LIMIT),
+      ctx.db
+        .query("comments")
+        .withIndex("by_authorId", (q) => q.eq("authorId", user._id))
+        .filter((q) => q.gte(q.field("_creationTime"), rangeStart))
+        .take(HEATMAP_ACTIVITY_LIMIT),
+    ]);
+
+    const byDay = new Map<string, number>();
+    for (const post of posts) {
+      const day = toUtcDateKey(post._creationTime);
+      byDay.set(day, (byDay.get(day) ?? 0) + 1);
+    }
+    for (const comment of comments) {
+      const day = toUtcDateKey(comment._creationTime);
+      byDay.set(day, (byDay.get(day) ?? 0) + 1);
+    }
+
+    return Array.from(byDay.entries())
+      .map(([date, count]) => [date, count] as [string, number])
+      .sort((a, b) => a[0].localeCompare(b[0]));
+  },
+});
