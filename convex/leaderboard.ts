@@ -10,10 +10,6 @@ const MAX_TOP_POSTS_LIMIT = 25;
 const CANDIDATE_POSTS_LIMIT = 100;
 const COMMENT_COUNT_LIMIT = 1000;
 
-const DEFAULT_RANK_LIMIT = 5;
-const MAX_RANK_LIMIT = 25;
-const CANDIDATE_LIMIT = 100;
-
 type TopPost = Doc<"posts"> & {
   author: { username: string } | null;
   subreddit: { _id: Id<"subreddits">; name: string } | null;
@@ -84,24 +80,3 @@ export const getTopPosts = query({
     return topPosts.sort(sortByUpvotes).slice(0, limit);
   },
 });
-
-export const getRankedPosts = query({
-  args: { limit: v.optional(v.number()) },
-  handler: async (ctx, args) => {
-    const limit = clampLimit(args.limit ?? DEFAULT_RANK_LIMIT);
-
-    const posts = await ctx.db
-      .query("posts")
-      .order("desc")
-      .take(CANDIDATE_LIMIT);
-
-    const enriched = await Promise.all(
-      posts.map((p) => enrichPost(ctx, p))
-    );
-
-    return enriched
-      .sort((a, b) => b.postCount - a.postCount)
-      .slice(0, limit);
-  },
-});
-

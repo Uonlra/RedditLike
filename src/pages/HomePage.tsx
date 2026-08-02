@@ -1,6 +1,11 @@
+import { lazy, Suspense } from "react";
 import PopularCommunities from "../components/PopularCommunities";
 import PopularCommunitiesRail from "../components/PopularCommunitiesRail";
 import { Feed } from "../components/Feed";
+
+const RankedPostsChart = lazy(
+  () => import("../components/charts/RankedPostsChart"),
+);
 
 /**
  * 主页：
@@ -20,6 +25,15 @@ const HomePage = () => {
       <div className="flex min-w-0 flex-col gap-3">
         <div className="lg:hidden">
           <PopularCommunitiesRail />
+        </div>
+        <div className="hidden lg:block">
+          <Suspense
+            fallback={
+              <div className="h-[310px] animate-pulse rounded-xs border border-gray-200 bg-white shadow-sm" />
+            }
+          >
+            <RankedPostsChart />
+          </Suspense>
         </div>
         <Feed />
       </div>

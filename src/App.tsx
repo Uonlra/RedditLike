@@ -8,7 +8,6 @@ import SubmitPage from "./pages/SubmitPage";
 import SubredditPage from "./pages/SubredditPage";
 import PostPage from "./pages/postPage";
 
-/** Day 16：图表页懒加载，避免 echarts 进入首屏主包 */
 const ChartsDemoPage = lazy(() => import("./pages/ChartsDemoPage"));
 
 function App() {
