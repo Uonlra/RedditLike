@@ -1,5 +1,6 @@
 import { SignInButton, UserButton, useUser } from "@clerk/react";
 import { Authenticated, Unauthenticated } from "convex/react";
+import { BarChart3 } from "lucide-react";
 import { FaReddit, FaUser } from "react-icons/fa";
 import { Link, useNavigate } from "react-router-dom";
 import CreateDropdown from "./CreateDropdown";
@@ -53,6 +54,19 @@ const Navbar = () => {
 
           <Authenticated>
             <CreateDropdown />
+
+            <Button
+              asChild
+              type="button"
+              variant="ghost"
+              size="icon"
+              className={iconButtonClassName}
+              title="数据分析"
+            >
+              <Link to="/analytics" aria-label="数据分析">
+                <BarChart3 />
+              </Link>
+            </Button>
 
             <Button
               type="button"

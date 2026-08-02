@@ -7,8 +7,10 @@ import ProfilePage from "./pages/ProfilePage";
 import SubmitPage from "./pages/SubmitPage";
 import SubredditPage from "./pages/SubredditPage";
 import PostPage from "./pages/postPage";
+import { Authenticated, AuthLoading, Unauthenticated } from "convex/react";
 
 const ChartsDemoPage = lazy(() => import("./pages/ChartsDemoPage"));
+const AnalyticsPage = lazy(() => import("./pages/AnalyticsPage"));
 
 function App() {
   return (
@@ -35,6 +37,20 @@ function App() {
                     <ChartsDemoPage />
                   </Suspense>
                 </ChartErrorBoundary>
+              }
+            />
+            <Route
+              path="analytics"
+              element={
+                <>
+                  <AuthLoading><div className="p-6 text-gray-500">加载中...</div></AuthLoading>
+                  <Authenticated>
+                    <Suspense fallback={<div className="p-6 text-gray-500">加载中...</div>}>
+                      <AnalyticsPage />
+                    </Suspense>
+                  </Authenticated>
+                  <Unauthenticated><Navigate to="/" replace /></Unauthenticated>
+                </>
               }
             />
             <Route path="*" element={<Navigate to="/" replace />} />
