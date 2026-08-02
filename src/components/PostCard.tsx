@@ -59,6 +59,7 @@ interface PostHeaderProps {
 }
 
 interface PostContentProps {
+  postId: Id<"posts">;
   title: string;
   body?: string;
   imageUrl?: string | null;
@@ -211,6 +212,7 @@ const PostHeader = ({
 };
 
 const PostContent = ({
+  postId,
   title,
   body,
   imageUrl,
@@ -246,7 +248,12 @@ const PostContent = ({
     <div className="grid min-h-24 grid-cols-1 items-start gap-3 md:grid-cols-[minmax(0,1fr)_auto] md:gap-6">
       <div className="min-w-0">
         <TitleTag className="m-0 mb-2.5 wrap-anywhere text-xl font-medium text-gray-900">
-          {title}
+          <Link
+            to={`/post/${postId}`}
+            className="text-inherit no-underline hover:underline"
+          >
+            {title}
+          </Link>
         </TitleTag>
         {body && (
           <p className="m-0 whitespace-pre-wrap wrap-anywhere text-sm leading-normal text-gray-900">
@@ -351,6 +358,17 @@ const PostCard = ({
     setShowComments((isVisible) => !isVisible);
   };
 
+  const handleCardClick = (event: React.MouseEvent<HTMLElement>) => {
+    if (expandedView) return;
+
+    const target = event.target as HTMLElement;
+    if (target.closest("a, button, input, textarea, select, [role='button']")) {
+      return;
+    }
+
+    navigate(`/post/${post._id}`);
+  };
+
   const handleVote = async (voteType: "upvote" | "downvote") => {
     setIsVoting(true);
 
@@ -408,8 +426,10 @@ const PostCard = ({
     <article
       className={cn(
         "flex w-full overflow-hidden rounded-xs border border-gray-300 bg-white",
+        !expandedView && "cursor-pointer",
         expandedView && "rounded-none border-0 shadow-sm",
       )}
+      onClick={handleCardClick}
     >
       <VoteButtons
         voteCounts={voteCounts}
@@ -428,6 +448,7 @@ const PostCard = ({
           creationTime={post._creationTime}
         />
         <PostContent
+          postId={post._id}
           title={post.title}
           body={post.body}
           imageUrl={post.imageUrl}

@@ -12,12 +12,12 @@ const PopularCommunitiesRail = () => {
 
   return (
     <section
-      className="rounded-xs border border-gray-200 bg-white shadow-sm"
+      className="overflow-hidden rounded-xs border border-gray-200 bg-white shadow-sm"
       aria-label="热门社区"
     >
       <div className="flex items-baseline justify-between gap-2 border-b border-gray-200 px-3 py-2">
         <h2 className="m-0 text-sm font-semibold text-gray-900">热门社区</h2>
-        <span className="text-[11px] text-gray-500">左右滑动</span>
+        <span className="text-[11px] text-gray-500">发现社区</span>
       </div>
 
       {communities === undefined ? (

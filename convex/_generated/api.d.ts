@@ -8,6 +8,7 @@
  * @module
  */
 
+import type * as analytics from "../analytics.js";
 import type * as authConstants from "../authConstants.js";
 import type * as comments from "../comments.js";
 import type * as counter from "../counter.js";
@@ -26,6 +27,7 @@ import type {
 } from "convex/server";
 
 declare const fullApi: ApiFromModules<{
+  analytics: typeof analytics;
   authConstants: typeof authConstants;
   comments: typeof comments;
   counter: typeof counter;
