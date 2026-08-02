@@ -8,27 +8,30 @@ import { Skeleton } from "./ui/skeleton";
  * 数据：api.subreddit.getPopular（按帖子数排序）。
  */
 const PopularCommunities = () => {
-  const communities = useQuery(api.subreddit.getPopular, { limit: 10 });
+  const communities = useQuery(api.subreddit.getPopular, { limit: 8 });
 
   return (
     <section
       className="rounded-xs border border-gray-200 bg-white shadow-sm"
       aria-label="热门社区"
     >
-      <div className="border-b border-gray-200 px-4 py-3">
-        <h2 className="m-0 text-sm font-semibold text-gray-900">热门社区</h2>
-        <p className="m-0 mt-0.5 text-xs text-gray-500">按帖子数排序</p>
+      <div className="flex min-h-10 items-center justify-between gap-2 border-b border-gray-200 px-3 py-2">
+        <h2 className="m-0 text-[13px] leading-4 font-semibold text-gray-900">
+          热门社区排行
+        </h2>
+        <span className="text-[10px] leading-4 text-gray-500">
+          Top 8 · 帖子
+        </span>
       </div>
 
       {communities === undefined ? (
-        <ul className="m-0 list-none space-y-3 p-3">
+        <ul className="m-0 list-none space-y-2 p-3">
           {Array.from({ length: 5 }).map((_, index) => (
-            <li key={index} className="flex items-center gap-2.5">
-              <Skeleton className="size-8 shrink-0 rounded-full bg-gray-100" />
-              <div className="min-w-0 flex-1 space-y-1.5">
-                <Skeleton className="h-3 w-24 bg-gray-100" />
-                <Skeleton className="h-2.5 w-16 bg-gray-100" />
-              </div>
+            <li key={index} className="flex h-8 items-center gap-2">
+              <Skeleton className="h-3 w-5 shrink-0 bg-gray-100" />
+              <Skeleton className="size-6 shrink-0 rounded-full bg-gray-100" />
+              <Skeleton className="h-3 flex-1 bg-gray-100" />
+              <Skeleton className="h-3 w-8 shrink-0 bg-gray-100" />
             </li>
           ))}
         </ul>
@@ -37,35 +40,27 @@ const PopularCommunities = () => {
           暂无社区，去创建一个吧。
         </p>
       ) : (
-        <ul className="m-0 list-none divide-y divide-gray-100 p-0">
+        <ul className="m-0 list-none p-1.5">
           {communities.map((community, index) => {
             const initial = community.name.trim().charAt(0).toUpperCase() || "R";
             return (
               <li key={community._id}>
                 <Link
                   to={`/r/${encodeURIComponent(community.name)}`}
-                  className="flex items-center gap-2.5 px-3 py-2.5 text-inherit no-underline transition-colors hover:bg-gray-50"
+                  title={community.description?.trim() || `r/${community.name}`}
+                  className="flex h-9 items-center gap-2 rounded-sm px-1.5 text-inherit no-underline transition-colors hover:bg-gray-100"
                 >
-                  <span className="flex size-7 shrink-0 items-center justify-center rounded-full bg-blue-600 text-[11px] font-bold text-white">
+                  <span className="w-6 shrink-0 text-left text-[10px] leading-4 font-semibold text-gray-400">
+                    #{index + 1}
+                  </span>
+                  <span className="flex size-6 shrink-0 items-center justify-center rounded-full bg-blue-600 text-[10px] leading-none font-bold text-white">
                     {initial}
                   </span>
-                  <span className="min-w-0 flex-1">
-                    <span className="flex items-center gap-1.5">
-                      <span className="text-[11px] font-medium text-gray-400">
-                        #{index + 1}
-                      </span>
-                      <span className="truncate text-sm font-semibold text-gray-900">
-                        r/{community.name}
-                      </span>
-                    </span>
-                    {community.description?.trim() ? (
-                      <span className="mt-0.5 block truncate text-xs text-gray-500">
-                        {community.description.trim()}
-                      </span>
-                    ) : null}
+                  <span className="min-w-0 flex-1 truncate text-[11px] leading-4 font-medium text-gray-700">
+                    r/{community.name}
                   </span>
-                  <span className="shrink-0 text-[11px] font-medium text-gray-500">
-                    {community.postCount} 帖
+                  <span className="shrink-0 text-[10px] leading-4 font-medium tabular-nums text-gray-500">
+                    {community.postCount}
                   </span>
                 </Link>
               </li>

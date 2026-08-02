@@ -10,12 +10,12 @@ import {
 import Chart from "./Chart";
 import { Skeleton } from "../ui/skeleton";
 
-const truncateTitle = (title: string, maxLength = 24) =>
+const truncateTitle = (title: string, maxLength = 16) =>
   title.length > maxLength ? `${title.slice(0, maxLength)}…` : title;
 
 const RankedPostsChart = () => {
   const navigate = useNavigate();
-  const ranked = useQuery(api.leaderboard.getTopPosts, { limit: 10 });
+  const ranked = useQuery(api.leaderboard.getTopPosts, { limit: 8 });
 
   const displayedPosts = useMemo(() => [...(ranked ?? [])].reverse(), [ranked]);
 
@@ -23,10 +23,10 @@ const RankedPostsChart = () => {
     () => ({
       animationDuration: 300,
       grid: {
-        left: 12,
-        right: 48,
-        top: 8,
-        bottom: 8,
+        left: 4,
+        right: 28,
+        top: 4,
+        bottom: 4,
         containLabel: true,
       },
       tooltip: {
@@ -44,38 +44,54 @@ const RankedPostsChart = () => {
       },
       yAxis: {
         type: "category",
-        data: displayedPosts.map(
-          (post, index) =>
-            `#${displayedPosts.length - index}  ${truncateTitle(post.title)}`,
-        ),
+        triggerEvent: true,
+        data: displayedPosts.map((post) => truncateTitle(post.title)),
         axisLine: { show: false },
         axisTick: { show: false },
         axisLabel: {
-          width: 250,
+          width: 136,
           overflow: "truncate",
-          fontSize: 11,
+          fontSize: 10,
           color: "#4b5563",
-          margin: 10,
+          margin: 7,
+          formatter: (value: string, index: number) =>
+            `{rank|#${displayedPosts.length - index}}{title|${value}}`,
+          rich: {
+            rank: {
+              width: 24,
+              align: "left",
+              color: "#9ca3af",
+              fontSize: 10,
+              fontWeight: 600,
+            },
+            title: {
+              width: 108,
+              align: "left",
+              color: "#374151",
+              fontSize: 11,
+              fontWeight: 500,
+            },
+          },
         },
       },
       series: [
         {
-          name: "热度分",
+          name: "赞同",
           type: "bar",
-          data: displayedPosts.map((post) => Math.max(post.score, 0)),
-          barWidth: 12,
+          data: displayedPosts.map((post) => post.upvotes),
+          barWidth: 8,
           itemStyle: {
-            color: chartSeriesColors.accent,
+            color: chartSeriesColors.upvote,
             borderRadius: [0, 4, 4, 0],
           },
           emphasis: {
-            itemStyle: { color: chartSeriesColors.accentHover },
+            itemStyle: { color: "#ff4500" },
           },
           label: {
             show: true,
             position: "right",
             color: "#6b7280",
-            fontSize: 11,
+            fontSize: 10,
           },
         },
       ],
@@ -85,40 +101,71 @@ const RankedPostsChart = () => {
 
   if (ranked === undefined) {
     return (
-      <section className="rounded-xs border border-gray-200 bg-white p-4 shadow-sm">
-        <Skeleton className="mb-2 h-4 w-28 bg-gray-100" />
-        <Skeleton className="h-[260px] w-full rounded-xs bg-gray-100" />
+      <section className="rounded-xs border border-gray-200 bg-white shadow-sm">
+        <div className="flex min-h-10 items-center justify-between gap-2 border-b border-gray-200 px-3 py-2">
+          <Skeleton className="h-3.5 w-24 bg-gray-100" />
+          <Skeleton className="h-3 w-16 bg-gray-100" />
+        </div>
+        <div className="p-3">
+          <Skeleton className="h-[220px] w-full rounded-xs bg-gray-100" />
+        </div>
       </section>
     );
   }
 
   if (ranked.length === 0) {
     return (
-      <section className="rounded-xs border border-gray-200 bg-white p-4 text-center text-sm text-gray-500 shadow-sm">
-        暂无热门帖子
+      <section className="rounded-xs border border-gray-200 bg-white shadow-sm">
+        <div className="flex min-h-10 items-center justify-between gap-2 border-b border-gray-200 px-3 py-2">
+          <h2 className="m-0 text-[13px] leading-4 font-semibold text-gray-900">
+            热门帖子排行
+          </h2>
+          <span className="text-[10px] leading-4 text-gray-500">
+            Top 8 · 赞同
+          </span>
+        </div>
+        <p className="m-0 p-6 text-center text-xs text-gray-500">
+          暂无热门帖子
+        </p>
       </section>
     );
   }
 
   return (
-    <section className="rounded-xs border border-gray-200 bg-white p-4 shadow-sm">
-      <div className="mb-2 flex items-baseline justify-between gap-3">
-        <h2 className="m-0 text-sm font-semibold text-gray-900">热门帖子排行</h2>
-        <span className="text-[11px] text-gray-500">按净赞同分</span>
+    <section className="rounded-xs border border-gray-200 bg-white shadow-sm">
+      <div className="flex min-h-10 items-center justify-between gap-2 border-b border-gray-200 px-3 py-2">
+        <h2 className="m-0 text-[13px] leading-4 font-semibold text-gray-900">
+          热门帖子排行
+        </h2>
+        <span className="text-[10px] leading-4 text-gray-500">
+          Top 8 · 赞同
+        </span>
       </div>
-      <Chart
-        option={option}
-        height={260}
-        className="cursor-pointer"
-        onEvents={{
-          click: (params) => {
-            const { dataIndex } = params as { dataIndex?: number };
-            if (dataIndex == null) return;
-            const post = displayedPosts[dataIndex];
-            if (post) navigate(`/post/${post._id}`);
-          },
-        }}
-      />
+      <div className="p-3">
+        <Chart
+          option={option}
+          height={220}
+          className="cursor-pointer"
+          onEvents={{
+            click: (params) => {
+              const { componentType, dataIndex, value } = params as {
+                componentType?: string;
+                dataIndex?: number;
+                value?: string;
+              };
+              const post =
+                dataIndex != null
+                  ? displayedPosts[dataIndex]
+                  : componentType === "yAxis" && value
+                    ? displayedPosts.find(
+                        (item) => truncateTitle(item.title) === value,
+                      )
+                    : undefined;
+              if (post) navigate(`/post/${post._id}`);
+            },
+          }}
+        />
+      </div>
     </section>
   );
 };
