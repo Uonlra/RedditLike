@@ -1,10 +1,22 @@
 import { useQuery } from "convex/react";
 import { FileText, MessageSquare, ThumbsUp, Users } from "lucide-react";
+import { lazy, Suspense } from "react";
 import { api } from "../../convex/_generated/api";
 import StatCard from "../components/analytics/StatCard";
-import PostsTimelineChart from "../components/analytics/PostsTimelineChart";
-import TopCommunitiesChart from "../components/analytics/TopCommunitiesChart";
-import VoteDistributionChart from "../components/analytics/VoteDistributionChart";
+
+const PostsTimelineChart = lazy(
+  () => import("../components/analytics/PostsTimelineChart"),
+);
+const TopCommunitiesChart = lazy(
+  () => import("../components/analytics/TopCommunitiesChart"),
+);
+const VoteDistributionChart = lazy(
+  () => import("../components/analytics/VoteDistributionChart"),
+);
+
+const ChartFallback = () => (
+  <div className="h-[260px] w-full animate-pulse rounded-xs bg-gray-100" />
+);
 
 const AnalyticsPage = () => {
   const overview = useQuery(api.analytics.getOverview, {});
@@ -28,7 +40,9 @@ const AnalyticsPage = () => {
           <h2 className="m-0 text-sm font-semibold text-gray-900">帖子趋势</h2>
           <span className="text-xs text-gray-500">最近 30 天</span>
         </div>
-        <PostsTimelineChart />
+        <Suspense fallback={<ChartFallback />}>
+          <PostsTimelineChart />
+        </Suspense>
       </section>
 
       <section className="mt-4 grid gap-4 md:grid-cols-2">
@@ -36,13 +50,17 @@ const AnalyticsPage = () => {
           <h2 className="m-0 mb-3 text-sm font-semibold text-gray-900">
             投票分布
           </h2>
-          <VoteDistributionChart />
+          <Suspense fallback={<ChartFallback />}>
+            <VoteDistributionChart />
+          </Suspense>
         </div>
         <div className="rounded-xs border border-gray-200 bg-white p-4 shadow-sm sm:p-5">
           <h2 className="m-0 mb-3 text-sm font-semibold text-gray-900">
             热门社区
           </h2>
-          <TopCommunitiesChart />
+          <Suspense fallback={<ChartFallback />}>
+            <TopCommunitiesChart />
+          </Suspense>
         </div>
       </section>
     </div>

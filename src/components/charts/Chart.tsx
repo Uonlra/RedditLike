@@ -6,6 +6,21 @@ import {
 } from "../../lib/echarts";
 import { cn } from "../../lib/utils";
 
+function debounce(callback: () => void, delay: number) {
+  let timer: number | undefined;
+
+  const debounced = () => {
+    window.clearTimeout(timer);
+    timer = window.setTimeout(callback, delay);
+  };
+
+  debounced.cancel = () => {
+    window.clearTimeout(timer);
+  };
+
+  return debounced;
+}
+
 export interface ChartProps {
   option: AppEChartsOption;
   height?: number | string;
@@ -57,12 +72,11 @@ const Chart = ({
   const chartRef = useRef<EChartsInstance | null>(null);
   const optionRef = useRef(option);
   const notMergeRef = useRef(notMerge);
-  const onEventsRef = useRef(onEvents);
+  const visibleRef = useRef(true);
   const [initError, setInitError] = useState<string | null>(null);
 
   optionRef.current = option;
   notMergeRef.current = notMerge;
-  onEventsRef.current = onEvents;
 
   const isEmpty = emptyText != null && !hasSeriesData(option);
 
@@ -94,39 +108,43 @@ const Chart = ({
     chartRef.current = chart;
     setInitError(null);
 
-    const bound: Array<[string, (params: unknown) => void]> = [];
-    const events = onEventsRef.current;
-    if (events) {
-      for (const [eventName, handler] of Object.entries(events)) {
-        chart.on(eventName, handler);
-        bound.push([eventName, handler]);
-      }
-    }
-
-    const onResize = () => {
-      chart.resize();
-    };
-    window.addEventListener("resize", onResize);
+    const resizeChart = debounce(() => {
+      if (visibleRef.current) chart.resize();
+    }, 160);
+    window.addEventListener("resize", resizeChart);
 
     let observer: ResizeObserver | undefined;
     if (typeof ResizeObserver !== "undefined") {
       observer = new ResizeObserver(() => {
-        chart.resize();
+        resizeChart();
       });
       observer.observe(el);
     }
 
+    let visibilityObserver: IntersectionObserver | undefined;
+    if (typeof IntersectionObserver !== "undefined") {
+      visibilityObserver = new IntersectionObserver(
+        ([entry]) => {
+          visibleRef.current = entry.isIntersecting;
+          if (entry.isIntersecting) {
+            chart.resize();
+          }
+        },
+        { threshold: 0.1 },
+      );
+      visibilityObserver.observe(el);
+    }
+
     const rafId = window.requestAnimationFrame(() => {
-      chart.resize();
+      resizeChart();
     });
 
     return () => {
       window.cancelAnimationFrame(rafId);
-      window.removeEventListener("resize", onResize);
+      resizeChart.cancel();
+      window.removeEventListener("resize", resizeChart);
       observer?.disconnect();
-      for (const [eventName, handler] of bound) {
-        chart.off(eventName, handler);
-      }
+      visibilityObserver?.disconnect();
       chart.dispose();
       chartRef.current = null;
     };
