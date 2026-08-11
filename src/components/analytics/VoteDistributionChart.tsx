@@ -3,8 +3,8 @@ import { useMemo } from "react";
 import { api } from "../../../convex/_generated/api";
 import type { AppEChartsOption } from "../../lib/echarts";
 import { chartSeriesColors, lightChartTheme } from "../../lib/echarts-theme";
+import AnalyticsState from "./AnalyticsState";
 import Chart from "../charts/Chart";
-import { Skeleton } from "../ui/skeleton";
 
 const VoteDistributionChart = () => {
   const overview = useQuery(api.analytics.getOverview, {});
@@ -52,14 +52,12 @@ const VoteDistributionChart = () => {
   }, [overview]);
 
   if (overview === undefined) {
-    return <Skeleton className="h-[260px] w-full rounded-xs bg-gray-100" />;
+    return <AnalyticsState kind="loading" />;
   }
 
   if (!option) {
     return (
-      <div className="grid h-[260px] place-items-center text-sm text-gray-500">
-        暂无投票数据
-      </div>
+      <AnalyticsState kind="empty" message="暂无投票数据" />
     );
   }
 

@@ -3,8 +3,8 @@ import { useMemo } from "react";
 import { api } from "../../../convex/_generated/api";
 import type { AppEChartsOption } from "../../lib/echarts";
 import { chartSeriesColors } from "../../lib/echarts-theme";
+import AnalyticsState from "./AnalyticsState";
 import Chart from "../charts/Chart";
-import { Skeleton } from "../ui/skeleton";
 
 const TopCommunitiesChart = () => {
   const communities = useQuery(api.analytics.getTopCommunities, { limit: 8 });
@@ -49,14 +49,12 @@ const TopCommunitiesChart = () => {
   );
 
   if (communities === undefined) {
-    return <Skeleton className="h-[260px] w-full rounded-xs bg-gray-100" />;
+    return <AnalyticsState kind="loading" />;
   }
 
   if (communities.length === 0) {
     return (
-      <div className="grid h-[260px] place-items-center text-sm text-gray-500">
-        暂无社区数据
-      </div>
+      <AnalyticsState kind="empty" message="暂无社区数据" />
     );
   }
 
