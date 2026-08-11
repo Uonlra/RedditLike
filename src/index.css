@@ -4,8 +4,8 @@
 @import "@fontsource-variable/inter";
 
 /*
- * 暗色开关：data-theme="dark"（与 docs/07-learning-plan/theme-alignment-checklist.md 一致）
- * 当前产品默认即暗色，:root 已是暗色 token；dark: 变体在 html 带 data-theme="dark" 时生效。
+ * 浅色产品主题：shadcn 语义变量与业务表面统一指向浅色 token。
+ * dark: 变体仍保留，后续如需暗色模式可单独增加主题覆盖。
  */
 @custom-variant dark (&:where([data-theme=dark], [data-theme=dark] *));
 
@@ -13,17 +13,17 @@
 /* 1) 产品设计 token（唯一字面量来源）                                           */
 /* -------------------------------------------------------------------------- */
 @theme {
-  --color-canvas: #010102;
-  --color-surface-1: #0f1011;
-  --color-surface-2: #141516;
-  --color-surface-3: #18191a;
-  --color-border: #23252a;
-  --color-border-strong: #34343a;
+  --color-canvas: #f4f5f7;
+  --color-surface-1: #ffffff;
+  --color-surface-2: #f8f9fb;
+  --color-surface-3: #f1f3f5;
+  --color-border: #e5e7eb;
+  --color-border-strong: #d1d5db;
 
-  --color-text: #f7f8f8;
-  --color-text-muted: #d0d6e0;
-  --color-text-subtle: #8a8f98;
-  --color-text-faint: #62666d;
+  --color-text: #111827;
+  --color-text-muted: #374151;
+  --color-text-subtle: #6b7280;
+  --color-text-faint: #9ca3af;
 
   /* 品牌紫（产品 accent，≠ shadcn 的 --accent 悬停面） */
   --color-accent: #5e6ad2;
@@ -60,33 +60,33 @@
   --mono: var(--font-mono);
 
   /* 旧语义别名（自定义 CSS 用） */
-  --text: #d0d6e0;
-  --text-h: #f7f8f8;
-  --bg: #fafafa;
+  --text: #374151;
+  --text-h: #111827;
+  --bg: #f4f5f7;
   --accent-bg: rgba(94, 106, 210, 0.14);
   --accent-border: #5e6ad2;
-  --code-bg: #caccba;
-  --social-bg: #f3f3f3;
+  --code-bg: #f3f4f6;
+  --social-bg: #f8f9fb;
 
   /* —— shadcn 语义变量 → 产品 token（禁止再写一套浅色 oklch） —— */
-  --background: #fafafd;
-  --foreground: #f7f8f8;
-  --card: #c8c9ca;
-  --card-foreground: #f7f8f8;
-  --popover: #141516;
-  --popover-foreground: #f7f8f8;
+  --background: #f4f5f7;
+  --foreground: #111827;
+  --card: #ffffff;
+  --card-foreground: #111827;
+  --popover: #ffffff;
+  --popover-foreground: #111827;
   --primary: #5e6ad2;
   --primary-foreground: #ffffff;
-  --secondary: #18191a;
-  --secondary-foreground: #f7f8f8;
-  --muted: #141516;
-  --muted-foreground: #8a8f98;
+  --secondary: #f3f4f6;
+  --secondary-foreground: #374151;
+  --muted: #f3f4f6;
+  --muted-foreground: #6b7280;
   /* shadcn accent = 悬停浅底，不是品牌紫 */
-  --accent: #18191a;
-  --accent-foreground: #f7f8f8;
-  --destructive: #df6b6b;
-  --border: #23252a;
-  --input: #34343a;
+  --accent: #f3f4f6;
+  --accent-foreground: #111827;
+  --destructive: #dc2626;
+  --border: #e5e7eb;
+  --input: #d1d5db;
   --ring: #5e6ad2;
   --chart-1: #5e6ad2;
   --chart-2: #d9825f;
@@ -94,18 +94,18 @@
   --chart-4: #34a853;
   --chart-5: #8a8f98;
   --radius: 8px;
-  --sidebar: #0f1011;
-  --sidebar-foreground: #f7f8f8;
+  --sidebar: #ffffff;
+  --sidebar-foreground: #111827;
   --sidebar-primary: #5e6ad2;
   --sidebar-primary-foreground: #ffffff;
-  --sidebar-accent: #18191a;
-  --sidebar-accent-foreground: #f7f8f8;
-  --sidebar-border: #23252a;
+  --sidebar-accent: #f3f4f6;
+  --sidebar-accent-foreground: #111827;
+  --sidebar-border: #e5e7eb;
   --sidebar-ring: #5e6ad2;
 
-  color: #d0d6e0;
-  background: #010102;
-  color-scheme: dark;
+  color: #374151;
+  background: #f4f5f7;
+  color-scheme: light;
   font: 14px/1.5 var(--font-sans);
   letter-spacing: 0;
   font-synthesis: none;
@@ -114,9 +114,9 @@
   -moz-osx-font-smoothing: grayscale;
 }
 
-/* data-theme="dark" 与 :root 同套（显式标记时保持一致） */
-[data-theme="dark"] {
-  color-scheme: dark;
+/* 显式浅色标记与 :root 保持一致 */
+[data-theme="light"] {
+  color-scheme: light;
 }
 
 /* -------------------------------------------------------------------------- */
@@ -276,8 +276,8 @@ select {
 }
 
 /* 仅裸 <button>；shadcn Button 带 data-slot="button"，避免双重皮肤 */
-button:not([data-slot="button"]) {
 @layer base {
+  button:not([data-slot="button"]) {
   min-height: 40px;
   border: 1px solid var(--input);
   border-radius: var(--radius-md);
@@ -289,13 +289,11 @@ button:not([data-slot="button"]) {
     background-color 160ms ease,
     border-color 160ms ease,
     color 160ms ease;
-}
-
-button:not([data-slot="button"]):hover {
-  border-color: var(--primary);
-  background: var(--muted);
-}
-
+  }
+  button:not([data-slot="button"]):hover {
+    border-color: var(--primary);
+    background: var(--muted);
+  }
 }
 button:focus-visible,
 a:focus-visible {
@@ -304,21 +302,21 @@ a:focus-visible {
 }
 
 a {
-  color: #828fff;
+  color: #5e6ad2;
 }
 
 p {
   margin: 0;
-  color: #8a8f98;
+  color: #6b7280;
 }
 
 code {
   display: inline-flex;
-  border: 1px solid #23252a;
+  border: 1px solid #e5e7eb;
   border-radius: 4px;
   padding: 2px var(--space-2);
-  color: #f7f8f8;
-  background: #141516;
+  color: #374151;
+  background: #f3f4f6;
   font-family: var(--mono);
   font-size: 13px;
 }
@@ -329,11 +327,11 @@ main {
 }
 
 main {
-  color: #d0d6e0;
+  color: #374151;
 }
 
 .cl-rootBox {
-  color: #f7f8f8;
+  color: #111827;
 }
 
 /* -------------------------------------------------------------------------- */
@@ -391,17 +389,17 @@ main {
  *    若被 shadcn 悬停面占用，请改用 bg-primary；产品专用名如下保留。
  */
 @theme {
-  --color-canvas: #010102;
-  --color-surface-1: #0f1011;
-  --color-surface-2: #141516;
-  --color-surface-3: #18191a;
+  --color-canvas: #f4f5f7;
+  --color-surface-1: #ffffff;
+  --color-surface-2: #f8f9fb;
+  --color-surface-3: #f1f3f5;
   /* 与 --border 同值，保证 border-border 仍是产品深边框 */
-  --color-border: #23252a;
-  --color-border-strong: #34343a;
-  --color-text: #f7f8f8;
-  --color-text-muted: #d0d6e0;
-  --color-text-subtle: #8a8f98;
-  --color-text-faint: #62666d;
+  --color-border: #e5e7eb;
+  --color-border-strong: #d1d5db;
+  --color-text: #111827;
+  --color-text-muted: #374151;
+  --color-text-subtle: #6b7280;
+  --color-text-faint: #9ca3af;
   /*
    * 夺回品牌紫到 --color-accent：
    * 现有业务 class（text-accent / border-accent）依赖此名。

@@ -3,8 +3,8 @@ import { useMemo } from "react";
 import { api } from "../../../convex/_generated/api";
 import type { AppEChartsOption } from "../../lib/echarts";
 import { chartSeriesColors, lightChartTheme } from "../../lib/echarts-theme";
+import AnalyticsState from "./AnalyticsState";
 import Chart from "../charts/Chart";
-import { Skeleton } from "../ui/skeleton";
 
 const PostsTimelineChart = () => {
   const timeline = useQuery(api.analytics.getPostsTimeline, { days: 30 });
@@ -52,14 +52,12 @@ const PostsTimelineChart = () => {
   }, [timeline]);
 
   if (timeline === undefined) {
-    return <Skeleton className="h-[260px] w-full rounded-xs bg-gray-100" />;
+    return <AnalyticsState kind="loading" />;
   }
 
   if (!option || timeline.every((item) => item.postCount === 0)) {
     return (
-      <div className="grid h-[260px] place-items-center text-sm text-gray-500">
-        最近 30 天暂无帖子
-      </div>
+      <AnalyticsState kind="empty" message="最近 30 天暂无帖子" />
     );
   }
 

@@ -2,6 +2,7 @@ import { useQuery } from "convex/react";
 import { FileText, MessageSquare, ThumbsUp, Users } from "lucide-react";
 import { lazy, Suspense } from "react";
 import { api } from "../../convex/_generated/api";
+import AnalyticsState from "../components/analytics/AnalyticsState";
 import StatCard from "../components/analytics/StatCard";
 
 const PostsTimelineChart = lazy(
@@ -12,10 +13,6 @@ const TopCommunitiesChart = lazy(
 );
 const VoteDistributionChart = lazy(
   () => import("../components/analytics/VoteDistributionChart"),
-);
-
-const ChartFallback = () => (
-  <div className="h-[260px] w-full animate-pulse rounded-xs bg-gray-100" />
 );
 
 const AnalyticsPage = () => {
@@ -40,7 +37,7 @@ const AnalyticsPage = () => {
           <h2 className="m-0 text-sm font-semibold text-gray-900">帖子趋势</h2>
           <span className="text-xs text-gray-500">最近 30 天</span>
         </div>
-        <Suspense fallback={<ChartFallback />}>
+        <Suspense fallback={<AnalyticsState kind="loading" />}>
           <PostsTimelineChart />
         </Suspense>
       </section>
@@ -50,7 +47,7 @@ const AnalyticsPage = () => {
           <h2 className="m-0 mb-3 text-sm font-semibold text-gray-900">
             投票分布
           </h2>
-          <Suspense fallback={<ChartFallback />}>
+          <Suspense fallback={<AnalyticsState kind="loading" />}>
             <VoteDistributionChart />
           </Suspense>
         </div>
@@ -58,7 +55,7 @@ const AnalyticsPage = () => {
           <h2 className="m-0 mb-3 text-sm font-semibold text-gray-900">
             热门社区
           </h2>
-          <Suspense fallback={<ChartFallback />}>
+          <Suspense fallback={<AnalyticsState kind="loading" />}>
             <TopCommunitiesChart />
           </Suspense>
         </div>

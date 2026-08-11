@@ -6,7 +6,7 @@ import HomePage from "./pages/HomePage";
 import ProfilePage from "./pages/ProfilePage";
 import SubmitPage from "./pages/SubmitPage";
 import SubredditPage from "./pages/SubredditPage";
-import PostPage from "./pages/postPage";
+import PostPage from "./pages/PostPage";
 import { Authenticated, AuthLoading, Unauthenticated } from "convex/react";
 
 const ChartsDemoPage = lazy(() => import("./pages/ChartsDemoPage"));
